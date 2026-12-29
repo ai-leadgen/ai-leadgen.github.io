@@ -128,7 +128,7 @@ openAdmin = function(){
   const f = FULL_T[lang] || FULL_T.zh_tw;
   const p = prompt(f.pwdPrompt);
   if(!p) return;
-    if(p.trim().toLowerCase() !== 'di888') return alert(f.pwdErr);
+      if(p.trim().toLowerCase() !== 'di888') return alert(f.pwdErr);
   document.getElementById('adminModal').style.display = 'block';
   tab('dash');
 };
