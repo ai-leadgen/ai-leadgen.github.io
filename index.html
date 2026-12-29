@@ -6,16 +6,18 @@
 <link rel="manifest" href="manifest.json">
 <title>AI LeadGen Pro</title>
 <style>
-body{background:#0f172a;color:#f8fafc;font-family:sans-serif;max-width:1040px;margin:auto;padding:16px;line-height:1.5}
+body{background:#0f172a;color:#f8fafc;font-family:sans-serif;max-width:1080px;margin:auto;padding:16px;line-height:1.55}
 .top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;border-bottom:1px solid #334155;padding-bottom:12px}
-button,a.btn,a.gold{background:#1e293b;color:#fff;border:1px solid #475569;padding:8px 12px;border-radius:6px;cursor:pointer;text-decoration:none;display:inline-block;font-size:.88rem}
+button,a.btn,a.gold{background:#1e293b;color:#fff;border:1px solid #475569;padding:8px 14px;border-radius:6px;cursor:pointer;text-decoration:none;display:inline-block;font-size:.9rem}
 button.on,.btn{background:#38bdf8;color:#0f172a;font-weight:bold;border:none}
 .gold{background:#fbbf24;color:#0f172a;font-weight:bold;border:none}
-.box{background:#1e293b;padding:16px;border-radius:10px;margin:12px 0;border:1px solid #334155}
+.box{background:#1e293b;padding:18px;border-radius:10px;margin:12px 0;border:1px solid #334155}
 input{padding:8px;border-radius:6px;border:1px solid #475569;background:#0f172a;color:#fff}
 .blur{filter:blur(5px);user-select:none}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(285px,1fr));gap:14px}
 .tag{font-size:.72rem;background:#0284c7;color:#fff;padding:2px 8px;border-radius:99px;font-weight:bold}
+ul.perk{margin:10px 0 14px 18px;font-size:.86rem;color:#cbd5e1}
+ul.perk li{margin-bottom:5px}
 </style>
 </head>
 <body>
@@ -33,7 +35,7 @@ input{padding:8px;border-radius:6px;border:1px solid #475569;background:#0f172a;
 <div class="box">
   🔑 <input id="key" placeholder="輸入會員金鑰 (測試: VIP888)">
   <button class="btn" onclick="unlock()">解鎖全部名單與功能</button>
-  <button id="installBtn" class="gold" style="display:none;margin-left:6px">📲 安裝手機桌面 App</button>
+  <button id="installBtn" class="gold" onclick="installApp()" style="margin-left:6px">📲 安裝成手機 App</button>
   <span id="st" style="color:#4ade80;margin-left:8px"></span>
 </div>
 
@@ -46,39 +48,49 @@ input{padding:8px;border-radius:6px;border:1px solid #475569;background:#0f172a;
   <pre id="vout" style="white-space:pre-wrap;margin-top:10px;color:#e2e8f0"></pre>
 </div>
 
-<h3 style="margin:20px 0 8px;color:#fbbf24">💎 全球美金商業訂閱方案（利潤高效回報・一單即回本）</h3>
+<h3 style="margin:24px 0 6px;color:#fbbf24">💎 全球美金商業訂閱方案（一單回本・收人收錢收心收魂）</h3>
+<p style="color:#94a3b8;font-size:.88rem;margin-bottom:12px">選擇最適合你的業務武器庫，升級即刻解鎖高成交名單與全自動成交話術：</p>
 <div class="grid" id="plans"></div>
 
-<div class="box" style="font-size:.8rem;color:#94a3b8">
+<div class="box" style="font-size:.8rem;color:#94a3b8;margin-top:20px">
   📜 財務與法律條款：採美金月費訂閱制，系統將於每次扣款前 3 天自動發送通知；會員可隨時取消下期自動續訂；因提供即時雲端 AI 算力與商業數據，所有已支付之月費概不退費（No Refunds）。© 2026 AI LeadGen Pro (Jui-Kuang Chu).
 </div>
 
 <script>
 if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
-let deferredPrompt;
-window.addEventListener('beforeinstallprompt', e => {
-  e.preventDefault(); deferredPrompt = e;
-  const b = document.getElementById('installBtn');
-  b.style.display = 'inline-block';
-  b.onclick = () => { deferredPrompt.prompt(); };
-});
+let deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; });
+function installApp(){
+  if(deferredPrompt){ deferredPrompt.prompt(); }
+  else { alert('📲 手機安裝教學：\n1. Android Chrome：點右上角「⋮」→「加到主畫面 / 安裝應用程式」\n2. iPhone Safari：點下方「分享」圖示 →「加入主畫面」\n設定後即可像獨立 App 一樣一鍵開啟！'); }
+}
 
-// 👇 申請好 PayPal 訂閱連結後，依序填入各方案的專屬收款網址：
 const PLANS = [
-  {name:"🎁 免費體驗版", price:"$0", desc:"免費領取前 10 筆 95+ 分高成交名單＋基礎短影音腳本", url:"#list", btn:"立即免費使用", gold:false},
-  {name:"🎬 影音獲客版 Video", price:"$49.9", desc:"無限生成五國語言爆款短影音腳本＋黃金3秒鉤子庫", url:"https://paypal.com", btn:"💳 訂閱 $49.9/月", gold:true},
-  {name:"🚀 業務入門版 Starter", price:"$99.9", desc:"解鎖每日 15 筆 95+ 分精準名單＋五國破冰話術", url:"https://paypal.com", btn:"💳 訂閱 $99.9/月", gold:false},
-  {name:"🔥 專業業務版 Pro", price:"$199.9", desc:"解鎖全部 25+ 筆高成交名單＋AI 跟進話術＋短影音腳本", url:"https://paypal.com", btn:"💳 訂閱 $199.9/月", gold:false},
-  {name:"⚡ 菁英團隊版 Growth", price:"$299.9", desc:"優先搶先看最新名單＋保險/傳直銷專屬高轉換話術庫", url:"https://paypal.com", btn:"💳 訂閱 $299.9/月", gold:false},
-  {name:"🏢 企業旗艦版 Business", price:"$399.9", desc:"多席次團隊共享＋全球跨市場開發＋階段性成交跟進", url:"https://paypal.com", btn:"💳 訂閱 $399.9/月", gold:true},
-  {name:"👑 全球總裁版 Elite", price:"$499.9", desc:"無限席次＋客製關鍵字爬蟲＋全自動獲客最高權限", url:"https://paypal.com", btn:"💳 訂閱 $499.9/月", gold:true}
+  {name:"🎁 免費體驗版 Starter Free", price:"$0", badge:"新手入門體驗", url:"#list", btn:"立即免費使用", gold:false,
+   perks:["免費領取每日精選前 10 筆 95+ 分高成交名單","體驗基礎五國語言破冰開發話術","每日 1 組基礎短影音腳本生成","支援手機 PWA 桌面捷徑開啟"]},
+  {name:"🎬 影音獲客版 Video Creator", price:"$49.9", badge:"短影音引流首選", url:"https://paypal.com", btn:"💳 訂閱 $49.9/月", gold:true,
+   perks:["無限生成五國語言爆款短影音腳本","內建「黃金前 3 秒吸睛鉤子」痛點模板庫","從 0 實戰短影音引流結構（讓客戶主動私訊你）","適合自媒體創業、個人品牌、影音變現業務"]},
+  {name:"🚀 業務突破版 Sales Pro", price:"$99.9", badge:"個人業務必備", url:"https://paypal.com", btn:"💳 訂閱 $99.9/月", gold:false,
+   perks:["解鎖每日 15 筆 95+ 分高成交精準名單","完整五國文化破冰開發話術（一鍵複製）","涵蓋保險、傳直銷、B2B 服務精準需求過濾","每天只需 15 分鐘精準開發，告別盲目陌生拜訪"]},
+  {name:"🔥 全能成交版 Closer Pro", price:"$199.9", badge:"最受歡迎・成交一單即回本", url:"https://paypal.com", btn:"💳 訂閱 $199.9/月", gold:false,
+   perks:["解鎖全部 25+ 筆 95–99 分最高含金量名單","完整「從 0 到成交」階段性跟進話術腳本","包含完整【影音獲客版】無限短影音腳本權限","五國語言同步切換，輕鬆開發海外高資產客戶"]},
+  {name:"⚡ 菁英團隊版 Team Growth", price:"$299.9", badge:"保險/傳直銷團隊推薦", url:"https://paypal.com", btn:"💳 訂閱 $299.9/月", gold:false,
+   perks:["享有【全能成交版】全部名單與短影音功能","搶先 1 小時優先鎖定最新出爐 99 分黃金客戶","高情商「收人、收心、收魂」增員與招募話術庫","支援 3 組業務席次共享，快速複製團隊業績"]},
+  {name:"🏢 企業旗艦版 Business", price:"$399.9", badge:"中小企業跨國拓客", url:"https://paypal.com", btn:"💳 訂閱 $399.9/月", gold:true,
+   perks:["支援 10 組業務席次同步開發全球五國市場","企業級 B2B 決策者痛點分析與高單價成交劇本","專屬「異議處理與逼單跟進」全流程 AI 話術","包含所有短影音獲客與每小時雲端名單權限"]},
+  {name:"👑 全球總裁版 Enterprise", price:"$499.9", badge:"最高權限・全自動印鈔引擎", url:"https://paypal.com", btn:"💳 訂閱 $499.9/月", gold:true,
+   perks:["無限團隊席次使用，全公司業務共享雲端火力","支援客製化產業關鍵字爬蟲（精準鎖定你的受眾）","最高優先級 AI 算力與全球多渠道商機監控","專屬顧問級自動跟進策略配置，打造自動化獲客帝國"]}
 ];
 
 document.getElementById('plans').innerHTML = PLANS.map(p => `
-  <div class="box" style="border-color:${p.gold?'#fbbf24':'#334155'}">
-    <b>${p.name}</b><h3>${p.price} <small style="font-size:.8rem;color:#94a3b8">USD / 月</small></h3>
-    <p style="font-size:.88rem;color:#cbd5e1;margin:8px 0 12px">${p.desc}</p>
-    <a href="${p.url}" ${p.url.startsWith('http')?'target="_blank"':''} class="${p.gold?'gold':'btn'}">${p.btn}</a>
+  <div class="box" style="border-color:${p.gold?'#fbbf24':'#334155'};display:flex;flex-direction:column;justify-content:space-between">
+    <div>
+      <span class="tag" style="background:${p.gold?'#fbbf24':'#0284c7'};color:${p.gold?'#0f172a':'#fff'}">${p.badge}</span>
+      <h3 style="margin-top:8px">${p.name}</h3>
+      <div style="font-size:1.7rem;font-weight:800;color:#fbbf24;margin:4px 0">${p.price} <small style="font-size:.8rem;color:#94a3b8">USD / 月</small></div>
+      <ul class="perk">${p.perks.map(k=>`<li>${k}</li>`).join('')}</ul>
+    </div>
+    <a href="${p.url}" ${p.url.startsWith('http')?'target="_blank"':''} class="${p.gold?'gold':'btn'}" style="text-align:center">${p.btn}</a>
   </div>
 `).join('');
 
