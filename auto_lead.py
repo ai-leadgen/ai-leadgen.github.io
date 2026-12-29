@@ -12,7 +12,7 @@ raw_leads = [
 
 assert len(raw_leads) > 0, "不變量違反：抓不到任何原始名單"
 
-# 2. 呼叫最新一代 Gemini 3.5 Flash-Lite 進行精準過濾與五國語言生成
+# 2. 防塞車多模型自動備援（遇到 503 塞車自動秒切下一個免費模型）
 client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
 prompt = f"""
 你是頂尖全球業務開發專家。請分析以下發問名單，挑出最適合「保險、傳直銷、中小企業服務」切入的前 5 筆高潛力客戶，並為每筆生成五國語言（繁體中文、簡體中文、英文、日文、韓文）的破冰開發話術。
@@ -20,12 +20,24 @@ prompt = f"""
 名單：{json.dumps(raw_leads, ensure_ascii=False)}
 """
 
-ai_res = client.models.generate_content(
-    model="gemini-3.5-flash-lite",
-    contents=prompt,
-    config=types.GenerateContentConfig(response_mime_type="application/json")
-)
-final_leads = json.loads(ai_res.text)
+final_leads = None
+last_err = None
+models_pool = ["gemini-3.5-flash-lite", "gemini-2.5-flash", "gemini-2.5-flash-lite"]
+
+for m in models_pool:
+    try:
+        ai_res = client.models.generate_content(
+            model=m,
+            contents=prompt,
+            config=types.GenerateContentConfig(response_mime_type="application/json")
+        )
+        final_leads = json.loads(ai_res.text)
+        break
+    except Exception as e:
+        last_err = e
+        time.sleep(2)
+
+assert final_leads is not None, f"所有模型皆忙線，最後錯誤：{last_err}"
 
 # 3. 屬性測試與不變量把關（確保五國語言齊全且評分合理）
 required_keys = {"title", "url", "score", "zh_tw", "zh_cn", "en", "ja", "ko"}
