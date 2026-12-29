@@ -99,3 +99,7 @@ const PLANS=[
 ];
 function pay(id,p){ if(id==='free') return openM('aModal'); if(!PAY_ON) return alert('⏳ PayPal 收款神隊友尚未開通\n方案：'+p+' USD/月（已預留 paypal.com，目前不扣款）'); window.open('https://paypal.com','_blank'); }
 document.getElementById('plans').innerHTML=PLANS.map(x=>`<div class="box" style="border-color:${x.g?'#fbbf24':'#334155'};display:flex;flex-direction:column;justify-content:space-between"><div><span class="rate">${x.r}</span><span class="unit">${x.u}</span><div style="margin-top:4px"><span class="tag">${x.s}</span></div><h3 style="margin-top:5px">${x.n}</h3><div style="font-size:1.45rem;font-weight:800;color:#fbbf24">${x.o?'<span class="old">'+x.o+'</span>':''}${x.p} <small style="font-size:.75rem;color:#94a3b8">USD/月</small></div><ul class="pk">${x.k.map(i=>'<li>'+i+'</li>').join('')}</ul></div><button onclick="pay('${x.id}','${x.p}')" class="${x.g?'gold':'btn'}" style="width:100%">${x.id==='free'?'🎁 註冊免費領取':(PAY_ON?'💳 PayPal 訂閱 '+x.p+'/月':'⏳ 預留 PayPal ('+x.p+'/月)')}</button></div>`).join('');
+<script src="app.js"></script>
+<script src="core.js"></script>
+</body>
+</html>
