@@ -6,7 +6,12 @@ const FULL_T = {
     vidTitle:"🎬 AI 吸睛短影音獲客腳本", vidBtn:"⚡ 生成爆款腳本", cpVidBtn:"📋 一鍵複製腳本",
     dealTitle:"🤝 成交分潤回報＆社交獲利分享（10% 推廣分潤獎勵）",
     amtPh:"成交金額(USD)", notePh:"行業/備註", dealBtn:"登記成交", cpShareBtn:"📋 一鍵複製獲利分享文案",
-    annTitle:"🎉 試賣期正式啟動！", annBody:"免費登入每月享 15 筆 80% 高成交完整名單；推薦合作夥伴享 10% 推廣分潤獎勵！",
+    annModalTitle:"📢 最新系統公告",
+    annItems:[
+      {time:"2026-12-30", title:"🎉 試賣期正式啟動！", body:"早期試賣全面原價劃掉特惠，現在鎖定早鳥名額最划算！"},
+      {time:"2026-12-30", title:"🎁 免費會員專屬福利", body:"免費註冊登入，每月享 15 筆 80% 高成交完整名單＋1 部短影音試用。"},
+      {time:"2026-12-30", title:"🤝 10% 推廣分潤獎勵", body:"推薦合作夥伴或回報成交業績，皆享 10% 推廣分潤與額外高分名單獎勵！"}
+    ],
     pwdPrompt:"請輸入管理員密碼：", pwdErr:"❌ 密碼錯誤，無權限進入！",
     conTitle:"✉️ 聯繫我們", conCat:["方案與升級諮詢","10%分潤與合作","取消下期自動續訂"], conEm:"您的聯絡信箱", conSub:"主旨", conMsg:"請輸入內容...", conSend:"送出訊息", conClose:"關閉"
   },
@@ -17,7 +22,12 @@ const FULL_T = {
     vidTitle:"🎬 AI 吸睛短视频获客脚本", vidBtn:"⚡ 生成爆款脚本", cpVidBtn:"📋 一键复制脚本",
     dealTitle:"🤝 成交分润回报＆社交获利分享（10% 推广分润奖励）",
     amtPh:"成交金额(USD)", notePh:"行业/备注", dealBtn:"登记成交", cpShareBtn:"📋 一键复制获利分享文案",
-    annTitle:"🎉 试卖期正式启动！", annBody:"免费登录每月享 15 笔 80% 高成交完整名单；推荐合作伙伴享 10% 推广分润奖励！",
+    annModalTitle:"📢 最新系统公告",
+    annItems:[
+      {time:"2026-12-30", title:"🎉 试卖期正式启动！", body:"早期试卖全面原价划掉特惠，现在锁定早鸟名额最划算！"},
+      {time:"2026-12-30", title:"🎁 免费会员专属福利", body:"免费注册登录，每月享 15 笔 80% 高成交完整名单＋1 部短视频试用。"},
+      {time:"2026-12-30", title:"🤝 10% 推广分润奖励", body:"推荐合作伙伴或回报成交业绩，皆享 10% 推广分润与额外高分名单奖励！"}
+    ],
     pwdPrompt:"请输入管理员密码：", pwdErr:"❌ 密码错误，无权限进入！",
     conTitle:"✉️ 联系我们", conCat:["方案与升级咨询","10%分润与合作","取消下期自动续订"], conEm:"您的联系邮箱", conSub:"主旨", conMsg:"请输入内容...", conSend:"发送消息", conClose:"关闭"
   },
@@ -28,7 +38,12 @@ const FULL_T = {
     vidTitle:"🎬 AI Viral Short-Video Lead Script", vidBtn:"⚡ Generate Script", cpVidBtn:"📋 Copy Script",
     dealTitle:"🤝 Deal Reporting & Profit Sharing (10% Affiliate Reward)",
     amtPh:"Deal Amount (USD)", notePh:"Industry / Note", dealBtn:"Log Deal", cpShareBtn:"📋 Copy Profit Share Post",
-    annTitle:"🎉 Early-Bird Sale is Live!", annBody:"Sign up free for 15 high-intent leads/month (80% close rate) + earn 10% referral commission!",
+    annModalTitle:"📢 Announcements",
+    annItems:[
+      {time:"2026-12-30", title:"🎉 Early-Bird Sale is Live!", body:"All plans feature strikethrough early-bird discounts. Lock in your rate today!"},
+      {time:"2026-12-30", title:"🎁 Free Member Perks", body:"Sign up free to get 15 high-intent leads/month (80% close rate) + 1 free short-video script."},
+      {time:"2026-12-30", title:"🤝 10% Affiliate Commission", body:"Refer partners or report closed deals to earn 10% referral rewards and bonus leads!"}
+    ],
     pwdPrompt:"Enter Admin Password:", pwdErr:"❌ Incorrect password. Access denied!",
     conTitle:"✉️ Contact Us", conCat:["Plan & Upgrade Inquiry","10% Partnership & Affiliate","Cancel Next Renewal"], conEm:"Your Email", conSub:"Subject", conMsg:"Message...", conSend:"Submit", conClose:"Close"
   },
@@ -39,7 +54,12 @@ const FULL_T = {
     vidTitle:"🎬 AI集客ショート動画台本", vidBtn:"⚡ 台本を生成", cpVidBtn:"📋 台本をコピー",
     dealTitle:"🤝 成約報告＆SNS収益シェア（10%紹介報酬）",
     amtPh:"成約金額(USD)", notePh:"業種/備考", dealBtn:"成約を登録", cpShareBtn:"📋 シェア文をコピー",
-    annTitle:"🎉 先行セール正式スタート！", annBody:"無料登録で月15件の高成約リスト獲得＋パートナー紹介で10%報酬！",
+    annModalTitle:"📢 最新のお知らせ",
+    annItems:[
+      {time:"2026-12-30", title:"🎉 先行セール正式スタート！", body:"早期割引の特別価格を実施中。今すぐお得に枠を確保しましょう！"},
+      {time:"2026-12-30", title:"🎁 無料会員限定特典", body:"無料登録で毎月15件の高成約リスト（成約率80%）＋ショート動画台本1本をプレゼント。"},
+      {time:"2026-12-30", title:"🤝 10%紹介報酬プログラム", body:"パートナー紹介や成約報告で、10%の紹介報酬とボーナスリストを獲得できます！"}
+    ],
     pwdPrompt:"管理者パスワードを入力してください：", pwdErr:"❌ パスワードが違います！",
     conTitle:"✉️ お問い合わせ", conCat:["プラン・アップグレード相談","10%パートナー提携","次回自動更新の停止申請"], conEm:"メールアドレス", conSub:"件名", conMsg:"お問い合わせ内容...", conSend:"送信", conClose:"閉じる"
   },
@@ -50,7 +70,12 @@ const FULL_T = {
     vidTitle:"🎬 AI 숏폼 마케팅 대본 생성기", vidBtn:"⚡ 대본 생성", cpVidBtn:"📋 대본 복사",
     dealTitle:"🤝 성약 보고 및 수익 공유 (10% 제휴 리워드)",
     amtPh:"성약 금액(USD)", notePh:"업종/비고", dealBtn:"성약 등록", cpShareBtn:"📋 수익 공유 문구 복사",
-    annTitle:"🎉 얼리버드 세일 정식 오픈!", annBody:"무료 가입 시 월 15건 고성약 리스트 제공 + 파트너 추천 시 10% 리워드 지급!",
+    annModalTitle:"📢 최신 공지사항",
+    annItems:[
+      {time:"2026-12-30", title:"🎉 얼리버드 세일 정식 오픈!", body:"전 플랜 정가 취소선 얼리버드 특가 진행 중! 지금 가장 유리한 조건으로 시작하세요."},
+      {time:"2026-12-30", title:"🎁 무료 회원 전용 혜택", body:"무료 가입 시 매월 15건의 고성약 리스트(80% 성약률) + 숏폼 대본 1편을 무료로 드립니다."},
+      {time:"2026-12-30", title:"🤝 10% 제휴 커미션 리워드", body:"파트너를 추천하거나 성약 실적을 등록하면 10% 제휴 보상과 추가 보너스 리스트를 드립니다!"}
+    ],
     pwdPrompt:"관리자 비밀번호를 입력하세요:", pwdErr:"❌ 비밀번호가 일치하지 않습니다!",
     conTitle:"✉️ 문의하기", conCat:["플랜 및 업그레이드 문의","10% 제휴 및 파트너십","다음 정기결제 해지 신청"], conEm:"연락처 이메일", conSub:"제목", conMsg:"문의 내용...", conSend:"전송", conClose:"닫기"
   }
@@ -83,6 +108,7 @@ function applyFullLang(){
   box3.querySelector('button.btn').innerText = f.dealBtn;
   box3.querySelector('button.gold').innerText = f.cpShareBtn;
 
+  document.querySelector('#annModal h3').innerText = f.annModalTitle;
   document.querySelector('#cModal h3').innerText = f.conTitle;
   const opts = document.querySelectorAll('#cCat option');
   f.conCat.forEach((txt, i) => { if(opts[i]) opts[i].innerText = txt; });
@@ -92,7 +118,7 @@ function applyFullLang(){
   document.querySelector('#cModal button.btn').innerText = f.conSend;
   document.querySelectorAll('#cModal button')[1].innerText = f.conClose;
 
-  anns = [{time:"2026-12-30", title:f.annTitle, body:f.annBody}];
+  anns = f.annItems;
   document.querySelectorAll('li, #lb').forEach(el => {
     if(el.innerHTML.includes('70%')) el.innerHTML = el.innerHTML.replace(/目標淨利70%|目標淨利 70%|與70%淨利視圖|與 70% 淨利視圖|\(目標淨利70%\)|\(純利益70%目標\)|\(순이익 70% 목표\)|\(70% net margin target\)/g, 'High ROI');
   });
