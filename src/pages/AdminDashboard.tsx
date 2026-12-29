@@ -385,4 +385,26 @@ export default function AdminDashboard() {
                       type="button"
                       onClick={() =>
                         setAnnouncements(announcements.filter((a) => a.id !== item.id))
-                      }
+                      }                      className="p-2 bg-[#3A1C1C] hover:bg-[#4F2424] rounded-lg text-red-300"
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* 6. 客服工單 */}
+        {activeTab === 'tickets' && (
+          <div className="bg-[#1B1814] border border-[#2E2720] rounded-2xl p-8 text-center space-y-2">
+            <CheckCircle2 className="w-8 h-8 text-emerald-400 mx-auto" />
+            <p className="text-sm text-[#A89F94]">{labels.noTickets}</p>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
