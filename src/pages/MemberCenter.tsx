@@ -268,10 +268,166 @@ export default function MemberCenter() {
               {/* 額度進度條 */}
           
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                  <div className="flex justify-between text-sm">
+                    <span className="text-[#A89F94]">{labels.dailyQuota}</span>
+                    <span className="font-semibold text-[#F3EFEA]">
+                      {usage.dailyRemaining} / {usage.dailyTotal}
+                    </span>
+                  </div>
+                  <div className="w-full h-2 bg-[#25201A] rounded-full overflow-hidden">
+                    <div
+                      className="h-full bg-[#D48C46] rounded-full"
+                      style={{
+                        width: `${(usage.dailyRemaining / usage.dailyTotal) * 100}%`,
+                      }}
+                    />
+                  </div>
+                  <p className="text-xs text-[#8C8277] flex items-center gap-1">
+                    <Clock className="w-3.5 h-3.5" />
+                    <span>重置：{usage.dailyReset}</span>
+                  </p>
+                </div>
+
                 <div className="bg-[#12100E] border border-[#2A241E] rounded-xl p-4 space-y-2">
                   <div className="flex justify-between text-sm">
-)}
+                    <span className="text-[#A89F94]">{labels.monthlyQuota}</span>
+                    <span className="font-semibold text-[#F3EFEA]">
+                      {usage.monthlyRemaining} / {usage.monthlyTotal}
+                    </span>
+                  </div>
+                  <div className="w-full h-2 bg-[#25201A] rounded-full overflow-hidden">
+                    <div
+                      className="h-full bg-[#E5C07B] rounded-full"
+                      style={{
+                        width: `${(usage.monthlyRemaining / usage.monthlyTotal) * 100}%`,
+                      }}
+                    />
+                  </div>
+                  <p className="text-xs text-[#8C8277] flex items-center gap-1">
+                    <Clock className="w-3.5 h-3.5" />
+                    <span>重置：{usage.monthlyReset}</span>
+                  </p>
+                </div>
+              </div>
 
+              {/* 語音加購與規則 */}
+              <div className="bg-[#12100E] border border-[#2A241E] rounded-xl p-4 space-y-3">
+                <div className="flex items-center justify-between">
+                  <span className="text-sm font-medium text-[#F3EFEA]">
+                    {labels.voiceAddons}
+                  </span>
+                  <span className="text-xs text-[#A89F94]">
+                    {labels.noAddons}
+                  </span>
+                </div>
+                <ul className="space-y-1.5 text-xs text-[#8C8277] list-disc pl-4">
+                  {labels.addonRules.map((rule, idx) => (
+                    <li key={idx}>{rule}</li>
+                  ))}
+                </ul>
+              </div>
 
-);
-                    }
+              <div className="pt-1">
+                <button
+                  type="button"
+                  className="flex items-center justify-center gap-2 bg-[#26211B] hover:bg-[#322B23] border border-[#3D342A] text-[#E5C07B] text-sm font-medium px-4 py-2.5 rounded-xl transition-colors w-full sm:w-auto"
+                >
+                  <CreditCard className="w-4 h-4" />
+                  <span>{labels.manageBilling}</span>
+                </button>
+              </div>
+            </section>
+          </div>
+        )}
+
+        {/* 分頁二：我的資料與隱私 */}
+        {activeTab === 'data' && (
+          <div className="space-y-6">
+            {/* 帳號同步狀態 */}
+            <section className="bg-[#1B1814] border border-[#2E2720] rounded-2xl p-5 space-y-3">
+              <div className="flex items-center gap-2 text-[#E5C07B]">
+                <RefreshCw className="w-5 h-5" />
+                <h2 className="text-lg font-semibold">{labels.syncSection}</h2>
+              </div>
+              <div className="flex items-center gap-2 text-xs text-emerald-400 bg-emerald-950/30 border border-emerald-800/40 rounded-lg px-3 py-2">
+                <CheckCircle2 className="w-4 h-4 shrink-0" />
+                <span>{labels.syncStatusOk}</span>
+              </div>
+              <p className="text-xs text-[#A89F94] leading-relaxed">
+                {labels.syncDesc}
+              </p>
+            </section>
+
+            {/* 匯出資料 */}
+            <section className="bg-[#1B1814] border border-[#2E2720] rounded-2xl p-5 space-y-3">
+              <h2 className="text-lg font-semibold text-[#E5C07B]">
+                {labels.exportSection}
+              </h2>
+              <p className="text-xs text-[#A89F94] leading-relaxed">
+                {labels.exportDesc}
+              </p>
+              <button
+                type="button"
+                onClick={handleExportJson}
+                className="flex items-center justify-center gap-2 bg-[#B85D19] hover:bg-[#CC6A21] text-white text-sm font-medium px-5 py-2.5 rounded-xl transition-colors w-full sm:w-auto"
+              >
+                <Download className="w-4 h-4" />
+                <span>{labels.exportBtn}</span>
+              </button>
+            </section>
+
+            {/* 危險區域（附二次確認防呆） */}
+            <section className="bg-[#231212] border border-[#5C2323] rounded-2xl p-5 space-y-5">
+              <div className="flex items-center gap-2 text-red-400">
+                <ShieldAlert className="w-5 h-5" />
+                <h2 className="text-lg font-semibold">{labels.dangerZone}</h2>
+              </div>
+
+              {/* 清除紀錄 */}
+              <div className="space-y-2 border-b border-[#3D1B1B] pb-4">
+                <h3 className="text-sm font-medium text-red-200">
+                  {labels.clearRecordsTitle}
+                </h3>
+                <p className="text-xs text-red-300/70">
+                  {labels.clearRecordsDesc}
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setConfirmClear(!confirmClear)}
+                  className="flex items-center justify-center gap-2 bg-[#4A1C1C] hover:bg-[#632424] text-red-200 text-xs font-medium px-4 py-2.5 rounded-xl transition-colors w-full sm:w-auto"
+                >
+                  <Trash2 className="w-4 h-4" />
+                  <span>
+                    {confirmClear ? labels.confirmText : labels.clearRecordsBtn}
+                  </span>
+                </button>
+              </div>
+
+              {/* 永久刪除帳號 */}
+              <div className="space-y-2">
+                <h3 className="text-sm font-medium text-red-200">
+                  {labels.deleteAccountTitle}
+                </h3>
+                <p className="text-xs text-red-300/70 leading-relaxed">
+                  {labels.deleteAccountDesc}
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setConfirmDelete(!confirmDelete)}
+                  className="flex items-center justify-center gap-2 bg-red-700 hover:bg-red-600 text-white text-xs font-medium px-4 py-2.5 rounded-xl transition-colors w-full sm:w-auto"
+                >
+                  <AlertTriangle className="w-4 h-4" />
+                  <span>
+                    {confirmDelete
+                      ? labels.confirmText
+                      : labels.deleteAccountBtn}
+                  </span>
+                </button>
+              </div>
+            </section>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
