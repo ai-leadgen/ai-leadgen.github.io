@@ -2,11 +2,13 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0f172a">
+<link rel="manifest" href="manifest.json">
 <title>AI LeadGen Pro</title>
 <style>
 body{background:#0f172a;color:#f8fafc;font-family:sans-serif;max-width:960px;margin:auto;padding:16px;line-height:1.5}
 .top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;border-bottom:1px solid #334155;padding-bottom:12px}
-button{background:#1e293b;color:#fff;border:1px solid #475569;padding:6px 10px;border-radius:6px;cursor:pointer}
+button,a.btn,a.gold{background:#1e293b;color:#fff;border:1px solid #475569;padding:8px 12px;border-radius:6px;cursor:pointer;text-decoration:none;display:inline-block;font-size:.9rem}
 button.on,.btn{background:#38bdf8;color:#0f172a;font-weight:bold;border:none}
 .gold{background:#fbbf24;color:#0f172a;font-weight:bold;border:none}
 .box{background:#1e293b;padding:16px;border-radius:10px;margin:14px 0;border:1px solid #334155}
@@ -17,7 +19,7 @@ input{padding:8px;border-radius:6px;border:1px solid #475569;background:#0f172a;
 </head>
 <body>
 <div class="top">
-  <b style="color:#38bdf8;font-size:1.2rem">⚡ AI LeadGen Pro</b>
+  <b style="color:#38bdf8;font-size:1.2rem">⚡ AI LeadGen Pro <small style="font-size:.7rem;background:#334155;padding:2px 6px;border-radius:4px;color:#fff">PWA</small></b>
   <div id="langs">
     <button data-l="zh_tw" class="on">繁中</button><button data-l="zh_cn">简中</button>
     <button data-l="en">EN</button><button data-l="ja">日本語</button><button data-l="ko">한국어</button>
@@ -25,11 +27,11 @@ input{padding:8px;border-radius:6px;border:1px solid #475569;background:#0f172a;
 </div>
 <h2 id="h1" style="margin-top:16px">24H 全球 AI 自動獲客與短影音成交系統</h2>
 <div class="box">
-  🔑 <input id="key" placeholder="輸入金鑰 (測試: VIP888)">
-  <button class="btn" onclick="unlock()">解鎖全部名單</button>
+  🔑 <input id="key" placeholder="輸入會員金鑰 (測試: VIP888)">
+  <button class="btn" onclick="unlock()">解鎖全部 10 筆高成交名單</button>
   <span id="st" style="color:#4ade80;margin-left:8px"></span>
 </div>
-<div id="tm" style="color:#4ade80;font-size:.85rem">同步名單中...</div>
+<div id="tm" style="color:#4ade80;font-size:.85rem">同步雲端名單中...</div>
 <div id="list" class="grid"></div>
 <div class="box">
   <h3>🎬 AI 吸睛短影音獲客腳本</h3>
@@ -37,18 +39,25 @@ input{padding:8px;border-radius:6px;border:1px solid #475569;background:#0f172a;
   <pre id="vout" style="white-space:pre-wrap;margin-top:10px;color:#e2e8f0"></pre>
 </div>
 <div class="grid">
-  <div class="box"><b>免費體驗版</b><h3>$0 / 月</h3><p>預覽 1 筆名單</p></div>
-  <div class="box" style="border-color:#38bdf8"><b>專業版 Pro</b><h3>$199 USD / 月</h3><p>全部五國名單＋短影音腳本</p><button class="btn" onclick="alert('請聯繫管理員開通 Pro')">立即訂閱</button></div>
-  <div class="box" style="border-color:#fbbf24"><b>企業版 Elite</b><h3>$499 USD / 月</h3><p>無限席次＋客製爬蟲</p><button class="gold" onclick="alert('請聯繫管理員開通 Elite')">立即訂閱</button></div>
+  <div class="box"><b>免費體驗版</b><h3>$0 / 月</h3><p>預覽 1 筆 95+ 分名單</p></div>
+  <div class="box" style="border-color:#38bdf8"><b>專業版 Pro</b><h3>$199 USD / 月</h3><p>解鎖全部 10 筆 95+ 分名單＋五國話術＋短影音腳本</p><a id="proLink" class="btn" target="_blank">💳 立即美金訂閱 Pro</a></div>
+  <div class="box" style="border-color:#fbbf24"><b>企業版 Elite</b><h3>$499 USD / 月</h3><p>無限席次＋優先高分客戶＋客製爬蟲</p><a id="eliteLink" class="gold" target="_blank">💳 立即美金訂閱 Elite</a></div>
 </div>
 <div class="box" style="font-size:.8rem;color:#94a3b8">
   📜 條款：美金月費訂閱制，扣款前 3 天自動提醒，隨時可取消下期扣款；數位算力服務一經開通概不退費（No Refunds）。© 2026 AI LeadGen Pro (Jui-Kuang Chu).
 </div>
 <script>
+// 👇 申請好 Gumroad 或 Lemon Squeezy 後，把你的專屬美金結帳網址貼在這裡：
+const PRO_PAY_URL = "https://gumroad.com";
+const ELITE_PAY_URL = "https://gumroad.com";
+
+document.getElementById('proLink').href = PRO_PAY_URL;
+document.getElementById('eliteLink').href = ELITE_PAY_URL;
+
 let lang='zh_tw',vip=localStorage.getItem('v')==='1',leads=[];
 const T={
   zh_tw:{h:'24H 全球 AI 自動獲客與短影音成交系統',c:'複製話術',u:'前往發問頁',l:'🔒 付費專屬 (輸入 VIP888 解鎖)'},
-  zh_cn:{h:'24H 全球 AI 自动获客与短视频成交系统',c:'复制话术',u:'前往提问页',l:'🔒 付费专属 (输入 VIP888 解锁)'},
+  zh_cn:{h:'24H 全球 AI 自动获客与短视频成交系统',c:'复制话术',u:'前往提问页',l:'🔒 付费专属 (输入 VIP888 解鎖)'},
   en:{h:'24/7 Global AI Lead Gen & Short-Video System',c:'Copy Pitch',u:'View Post',l:'🔒 Pro Only (Enter VIP888)'},
   ja:{h:'24時間稼働 AI見込み客獲得＆ショート動画成約システム',c:'コピー',u:'投稿を見る',l:'🔒 有料限定 (VIP888で解除)'},
   ko:{h:'24시간 AI 자동 고객 발굴 및 숏폼 세일즈 시스템',c:'멘트 복사',u:'원문 보기',l:'🔒 유료 전용 (VIP888 입력)'}
@@ -58,7 +67,8 @@ document.querySelectorAll('#langs button').forEach(b=>b.onclick=()=>{
   b.classList.add('on');lang=b.dataset.l;draw();
 });
 function unlock(){
-  if(document.getElementById('key').value.trim()==='VIP888'){vip=true;localStorage.setItem('v','1');draw();}
+  const v=document.getElementById('key').value.trim();
+  if(v==='VIP888'||v.startsWith('PRO-')){vip=true;localStorage.setItem('v','1');draw();}
   else alert('無效金鑰 (測試請輸入 VIP888)');
 }
 function draw(){
@@ -66,12 +76,12 @@ function draw(){
   if(vip)document.getElementById('st').innerText='✅ VIP 已解鎖';
   document.getElementById('list').innerHTML=leads.map((x,i)=>{
     const lock=!vip&&i>0,txt=x[lang]||x.zh_tw||x.en;
-    return `<div class="box"><small style="color:#38bdf8">AI 成交指數 ${x.score}/100</small><h4>${x.title}</h4><p class="${lock?'blur':''}">${txt}</p>${lock?`<small style="color:#fbbf24">${T[lang].l}</small>`:`<button class="btn" onclick="navigator.clipboard.writeText(\`${txt.replace(/`/g,'')}\`);this.innerText='✅'">${T[lang].c}</button> <a href="${x.url}" target="_blank" style="color:#38bdf8;margin-left:8px">${T[lang].u}</a>`}</div>`;
+    return `<div class="box"><small style="color:#38bdf8">🔥 AI 成交指數 ${x.score}/100</small><h4>${x.title}</h4><p class="${lock?'blur':''}">${txt}</p>${lock?`<small style="color:#fbbf24">${T[lang].l}</small>`:`<button class="btn" onclick="navigator.clipboard.writeText(\`${txt.replace(/`/g,'')}\`);this.innerText='✅'">${T[lang].c}</button> <a href="${x.url}" target="_blank" style="color:#38bdf8;margin-left:8px">${T[lang].u}</a>`}</div>`;
   }).join('');
 }
 function vid(){
   const p=leads[0]?leads[0].title:'找不到精準客戶';
-  document.getElementById('vout').innerText=`【0-3秒鉤子】還在盲目開發客戶？難怪沒成交！\n【痛點】大家都在問：「${p}」\n【解法】用 AI 24小時自動篩選買家＋五國語言話術，點擊主頁連結立即體驗！`;
+  document.getElementById('vout').innerText=`【0-3秒鉤子】還在盲目開發客戶？難怪沒成交！\n【痛點】大家都在問：「${p}」\n【解法】用 AI 24小時自動篩選 95分買家＋五國語言話術，點擊主頁連結立即體驗！`;
 }
 fetch('leads.json?t='+Date.now()).then(r=>r.json()).then(d=>{
   leads=d.leads||[];
