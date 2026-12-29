@@ -303,14 +303,14 @@ export default function MemberCenter() {
                       }}
                     />
                   </div>
-                  <p className="text-xs text-[#8C8277] flex items-center gap-1">
+                                    <p className="text-xs text-[#8C8277] flex items-center gap-1">
                     <Clock className="w-3.5 h-3.5" />
                     <span>重置：{usage.monthlyReset}</span>
-                  309 |   </p>
-310 | </div>
-311 | </div>   <-- 【把這一行（第 311 行）刪掉】
+                  </p>
+                </div>
 
               {/* 語音加購與規則 */}
+
               <div className="bg-[#12100E] border border-[#2A241E] rounded-xl p-4 space-y-3">
                 <div className="flex items-center justify-between">
                   <span className="text-sm font-medium text-[#F3EFEA]">
