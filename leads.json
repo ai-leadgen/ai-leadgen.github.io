@@ -1,0 +1,56 @@
+{
+  "updated_at": 1798543833,
+  "leads": [
+    {
+      "title": "I built 18 apps and have no idea what to do with them",
+      "url": "https://ycombinator.com51098915",
+      "score": 95,
+      "zh_tw": "嗨！看到你開發了18款應用程式卻不知如何變現或拓展市場，這正是中小企業服務與業務拓展能幫上忙的地方。我們專門協助技術人才將產品轉化為商業價值，甚至透過代理機制快速放大規模。有興趣聊聊如何把你的心血變成穩定的被動收入嗎？",
+      "zh_cn": "嗨！看到你开发了18款应用程序却不知如何变现或拓展市场，这正是中小企业服务与业务拓展能帮上忙的地方。我们专门协助技术人才将产品转化为商业价值，甚至透过代理机制快速放大规模。有兴趣聊聊如何把你的心血变成稳定的被动收入吗？",
+      "zh_tw_alt": "",
+      "en": "Hi! I saw you built 18 apps and are figuring out the next steps for monetization and market expansion. This is exactly where SMB services and strategic partnerships come in. We help tech creators turn code into commercial success. Let's chat about turning your hard work into scalable revenue!",
+      "ja": "こんにちは！18個のアプリを開発されたものの、その展開やマネタイズにお悩みとのこと、まさに中小企業向けサービスやパートナーシップが力になれる領域です。技術的成果をビジネス価値に変え、規模を拡大するお手伝いをしています。収益化についてお話ししませんか？",
+      "ko": "안녕하세요! 18개의 앱을 개발하셨지만 마케팅과 수익화에 고민이 많으신 것 같네요. 저희는 중소기업 지원 및 비즈니스 파트너십을 통해 기술 창업가들이 제품을 상용화하고 빠르게 스케일업할 수 있도록 돕습니다. 안정적인 수익 창출 구조를 만드는 방법에 대해 이야기 나눠보시겠어요?"
+    },
+    {
+      "title": "What's exposed on 250 YC startups' attack surfaces?",
+      "url": "https://ycombinator.com51099522",
+      "score": 90,
+      "zh_tw": "您好，關注到您對250家YC新創公司資安曝險的深入探討。對於中小企業與新創團隊來說，資安風險往往伴隨著巨大的財務與法律危機。我們提供專業的企業風險管理與資安保險規劃，能為高速發展的團隊補足防禦網。期待能與您交流防範未然的策略！",
+      "zh_cn": "您好，关注到您对250家YC新创公司资安曝险的深入探讨。对于中小企业与新创团队来说，资安风险往往伴随着巨大的财务与法律危机。我们提供专业的企业风险管理与资安保险规划，能为高速发展的团队补足防御网。期待能与您交流防范未然的策略！",
+      "en": "Hello! I noticed your insightful discussion on the attack surfaces of 250 YC startups. For growing SMBs and startups, security vulnerabilities often translate to severe financial and legal risks. We specialize in corporate risk management and cyber insurance to protect scaling teams. Let's connect on proactive defense strategies!",
+      "ja": "こんにちは。250社のYCスタートアップの攻撃対象領域に関する深いご考察を拝見しました。成長中の企業にとって、セキュリティリスクは甚大な財務・法的危機に直結します。当社は、急成長チームを守るための企業リスク管理およびサイバー保険を提供しています。予防策について意見交換しませんか？",
+      "ko": "안녕하세요! 250개 YC 스타트업의 보안 취약점에 대한 통찰력 있는 글을 잘 읽었습니다. 성장하는 중소기업과 스타트업에게 보안 리스크는 심각한 재무 및 법적 위기로 이어질 수 있습니다. 저희는 급성장하는 팀을 보호하기 위한 기업 리스크 관리 및 사이버 보험 솔루션을 제공합니다. 예방 전략에 대해 이야기 나누고 싶습니다!"
+    },
+    {
+      "title": "Building a \"real changelog\" website for proprietary firmware, thoughts?",
+      "url": "https://ycombinator.com51099403",
+      "score": 85,
+      "zh_tw": "嗨！看到你在打造專有韌體的「真實更新日誌」網站，這個切角很有商業潛力。對於提供B2B中小企業服務的團隊來說，透明度與客戶信任至關重要。我們有豐富的企業服務開發與市場推廣經驗，想跟您交流如何把這個痛點打造成熱門SaaS服務！",
+      "zh_cn": "嗨！看到你在打造专有固件的「真实更新日志」网站，这个切角很有商业潜力。对于提供B2B中小企业服务的团队来说，透明度与客户信任至关重要。我们有丰富的企业服务开发与市场推广经验，想跟您交流如何把这个痛点打造成热门SaaS服务！",
+      "en": "Hi! Building a 'real changelog' website for proprietary firmware is a fantastic angle with great commercial potential. For B2B SMB service providers, transparency and trust are everything. We have extensive experience in B2B scaling and market entry—would love to chat about turning this into a high-demand SaaS product.",
+      "ja": "こんにちは！プロプライエタリファームウェア向けの「リアルな変更履歴」サイトの構築、非常に商用ポテンシャルの高いアイデアですね。B2Bの中小企業向けサービスにおいて透明性と信頼は不可欠です。B2B市場開拓の豊富な経験を活かし、このペインポイントをSaaS化する方法についてお話しできませんか？",
+      "ko": "안녕하세요! 프라이어더블 펌웨어를 위한 '진짜 체인지로그' 웹사이트를 구축 중이신 아이디어가 매우 인상적입니다. B2B 중소기업 서비스를 제공하는 팀에게 신뢰와 투명성은 핵심입니다. B2B 시장 진출 및 서비스 확장 경험을 바탕으로, 이 아이디어를 강력한 SaaS 비즈니스로 발전시키는 방법에 대해 논의해보고 싶습니다."
+    },
+    {
+      "title": "Ask HN: Can I automatically crawl and translate with AI?",
+      "url": "https://ycombinator.com51099120",
+      "score": 80,
+      "zh_tw": "哈囉！關於你提到用AI自動化爬蟲與翻譯的需求，這在跨國中小企業服務與全球市場開發（如傳直銷拓展海外）中是個極高價值的痛點。我們正好有相關的AI業務自動化解決方案，能幫企業省下大量人力。想聽聽看我們是如何協助全球團隊實現自動化的嗎？",
+      "zh_cn": "哈啰！关于你提到用AI自动化爬虫与翻译的需求，这在跨国中小企业服务与全球市场开发（如传直销拓展海外）中是个极高价值的痛点.我们正好有相关的AI业务自动化解决方案，能帮企业省下大量人力。想听听看我们是如何协助全球团队实现自动化的吗？",
+      "en": "Hello! Your question about using AI for automated crawling and translation hits on a high-value pain point in global SMB services and international expansion (like multi-region direct sales). We provide AI business automation solutions that save massive operational overhead. Care to hear how we help global teams automate this?",
+      "ja": "こんにちは！AIを活用した自動クローリングと翻訳に関するご質問、これはグローバルな中小企業向けサービスや海外市場展開（マルチレベルマーケティング等の海外進出含む）において非常に価値の高いペインポイントです。AIを活用した業務自動化ソリューションについて、お話しするお時間をいただけないでしょうか？",
+      "ko": "안녕하세요! AI를 활용한 자동 크롤링과 번역에 대한 고민은 글로벌 중소기업 서비스 및 해외 시장 개척(글로벌 네트워크 비즈니스 등)에서 매우 가치 있는 페인포인트입니다. 저희는 인력 비용을 크게 절감해주는 AI 비즈니스 자동화 솔루션을 제공하고 있습니다. 글로벌 팀의 자동화를 어떻게 돕는지 소개해 드리고 싶습니다!"
+    },
+    {
+      "title": "Ask HN: Is there no reason to keep learning how to code?",
+      "url": "https://ycombinator.com51102053",
+      "score": 75,
+      "zh_tw": "嗨，看到你探討「是否還要繼續學寫程式」這個直擊人心的問題。當技術門檻被AI降低，個人的核心競爭力正轉向「商業變現、資源整合與人脈拓展」（這也是傳直銷與業務開發的精髓）。我們正在尋找具備前瞻思維的人才合作，探索AI時代的新商業模式，有興趣聊聊嗎？",
+      "zh_cn": "嗨，看到你探讨「是否还要继续学写程序」这个直击人心的问题。当技术门槛被AI降低，个人的核心竞争力正转向「商业变现、资源整合与人脉拓展」（这也是传直销与业务开发的精髓）。我们正在寻找具备前瞻思维的人才合作，探索AI时代的新商业模式，有兴趣聊聊吗？",
+      "en": "Hi! I saw your thought-provoking discussion on whether to keep learning how to code. As AI lowers technical barriers, personal competitiveness is shifting toward business monetization, resource integration, and networking (the core of direct sales and business dev). We are looking for forward-thinkers to explore new AI-era business models. Let's talk!",
+      "ja": "こんにちは。「プログラミングを学び続ける理由はあるか」という核心を突く議論を興味深く拝見しました。AIによって技術のハードルが下がる中、個人の競争力は「ビジネス収益化、リソース統合、ネットワーキング（これは直販や営業開発の真髄でもあります）」にシフトしています。AI時代の新しいビジネスモデルについて意見交換しませんか？",
+      "ko": "안녕하세요! '코딩을 계속 배워야 하는가'에 대한 깊이 있는 화두를 던지신 것을 보았습니다. AI가 기술적 진입 장벽을 낮추면서, 개인의 핵심 경쟁력은 비즈니스 수익화, 자원 통합, 네트워킹(이는 네트워크 마케팅과 비즈니스 개발의 핵심이기도 합니다)으로 이동하고 있습니다. AI 시대의 새로운 비즈니스 모델을 함께 탐색해 볼 인재를 찾고 있습니다. 이야기 나누시겠어요?"
+    }
+  ]
+}
