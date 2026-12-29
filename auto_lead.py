@@ -1,13 +1,17 @@
 import os, json, time, requests
 from google import genai
 
-# 1. 抓出最新商業與創業痛點發問（極速抓取最新 15 筆）
-res = requests.get("https://algolia.com", timeout=10).json()
-raw_leads = [{"title": h["title"], "url": f"https://ycombinator.com{h['objectID']}"} for h in res.get("hits", []) if h.get("title")]
+# 1. 極速抓取全球商業痛點發問
+host = "hn.algolia.com"
+res = requests.get(f"https://{host}/api/v1/search_by_date?tags=ask_hn&hitsPerPage=15", timeout=10).json()
+raw_leads = [
+    {"title": h["title"], "url": f"https://ycombinator.com{h['objectID']}"}
+    for h in res.get("hits", []) if h.get("title")
+]
 
 assert len(raw_leads) > 0, "不變量違反：抓不到任何原始名單"
 
-# 2. 呼叫免費 Gemini AI 進行精準過濾與五國語言生成
+# 2. 免費 Gemini AI 精準過濾 + 生成五國語言開發話術
 client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
 prompt = f"""
 你是頂尖全球業務開發專家。請分析以下發問名單，挑出最適合「保險、傳直銷、中小企業服務」切入的前 5 筆高潛力客戶，並為每筆生成五國語言（繁體中文、簡體中文、英文、日文、韓文）的破冰開發話術。
@@ -19,7 +23,7 @@ ai_res = client.models.generate_content(model="gemini-2.5-flash", contents=promp
 clean_text = ai_res.text.strip().removeprefix("```json").removesuffix("```").strip()
 final_leads = json.loads(clean_text)
 
-# 3. 屬性測試與不變量把關（確保資料零錯誤）
+# 3. 屬性測試與不變量把關（確保五國語言齊全且評分合理）
 required_keys = {"title", "url", "score", "zh_tw", "zh_cn", "en", "ja", "ko"}
 assert len(final_leads) > 0, "不變量違反：AI 未產出任何名單"
 for item in final_leads:
