@@ -152,6 +152,13 @@ unlock = function(){
   else if(v === 'DI-PRO-2026-20') vip = 20;
   else return alert(errMsgs[lang] || errMsgs.zh_tw);
   localStorage.setItem('vip', vip); sync(); draw();
+};const origSync = sync;
+sync = function(){
+  origSync();
+  const stMap = {zh_tw:`✅ 已解鎖(影片${vip}部/月)`, zh_cn:`✅ 已解锁(视频${vip}部/月)`, en:`✅ Unlocked (${vip} videos/mo)`, ja:`✅ ロック解除済(動画${vip}本/月)`, ko:`✅ 잠금해제됨(영상 ${vip}편/월)`};
+  if(vip > 0) document.getElementById('st').innerText = stMap[lang] || stMap.zh_tw;
 };
+sync();
+
 
 
