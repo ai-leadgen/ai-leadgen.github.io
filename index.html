@@ -6,60 +6,89 @@
 <link rel="manifest" href="manifest.json">
 <title>AI LeadGen Pro</title>
 <style>
-body{background:#0f172a;color:#f8fafc;font-family:sans-serif;max-width:960px;margin:auto;padding:16px;line-height:1.5}
+body{background:#0f172a;color:#f8fafc;font-family:sans-serif;max-width:1040px;margin:auto;padding:16px;line-height:1.5}
 .top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;border-bottom:1px solid #334155;padding-bottom:12px}
-button,a.btn,a.gold{background:#1e293b;color:#fff;border:1px solid #475569;padding:8px 12px;border-radius:6px;cursor:pointer;text-decoration:none;display:inline-block;font-size:.9rem}
+button,a.btn,a.gold{background:#1e293b;color:#fff;border:1px solid #475569;padding:8px 12px;border-radius:6px;cursor:pointer;text-decoration:none;display:inline-block;font-size:.88rem}
 button.on,.btn{background:#38bdf8;color:#0f172a;font-weight:bold;border:none}
 .gold{background:#fbbf24;color:#0f172a;font-weight:bold;border:none}
-.box{background:#1e293b;padding:16px;border-radius:10px;margin:14px 0;border:1px solid #334155}
+.box{background:#1e293b;padding:16px;border-radius:10px;margin:12px 0;border:1px solid #334155}
 input{padding:8px;border-radius:6px;border:1px solid #475569;background:#0f172a;color:#fff}
 .blur{filter:blur(5px);user-select:none}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px}
+.tag{font-size:.72rem;background:#0284c7;color:#fff;padding:2px 8px;border-radius:99px;font-weight:bold}
 </style>
 </head>
 <body>
 <div class="top">
-  <b style="color:#38bdf8;font-size:1.2rem">⚡ AI LeadGen Pro <small style="font-size:.7rem;background:#334155;padding:2px 6px;border-radius:4px;color:#fff">PWA</small></b>
+  <b style="color:#38bdf8;font-size:1.2rem">⚡ AI LeadGen Pro <span class="tag">PWA App</span></b>
   <div id="langs">
     <button data-l="zh_tw" class="on">繁中</button><button data-l="zh_cn">简中</button>
     <button data-l="en">EN</button><button data-l="ja">日本語</button><button data-l="ko">한국어</button>
   </div>
 </div>
-<h2 id="h1" style="margin-top:16px">24H 全球 AI 自動獲客與短影音成交系統</h2>
+
+<h2 id="h1" style="margin-top:14px">24H 全球 AI 自動獲客與短影音成交系統</h2>
+<p style="color:#94a3b8;font-size:.9rem">🎁 免費體驗直接開放前 10 筆 95+ 分高成交名單，讓你先成交一單再升級！</p>
+
 <div class="box">
   🔑 <input id="key" placeholder="輸入會員金鑰 (測試: VIP888)">
-  <button class="btn" onclick="unlock()">解鎖全部 10 筆高成交名單</button>
+  <button class="btn" onclick="unlock()">解鎖全部名單與功能</button>
+  <button id="installBtn" class="gold" style="display:none;margin-left:6px">📲 安裝手機桌面 App</button>
   <span id="st" style="color:#4ade80;margin-left:8px"></span>
 </div>
+
 <div id="tm" style="color:#4ade80;font-size:.85rem">同步雲端名單中...</div>
 <div id="list" class="grid"></div>
+
 <div class="box">
-  <h3>🎬 AI 吸睛短影音獲客腳本</h3>
+  <h3>🎬 AI 吸睛短影音獲客腳本（讓客戶主動找你）</h3>
   <button class="gold" onclick="vid()">⚡ 一鍵生成今日爆款短影音腳本</button>
   <pre id="vout" style="white-space:pre-wrap;margin-top:10px;color:#e2e8f0"></pre>
 </div>
-<div class="grid">
-  <div class="box"><b>免費體驗版</b><h3>$0 / 月</h3><p>預覽 1 筆 95+ 分名單</p></div>
-  <div class="box" style="border-color:#38bdf8"><b>專業版 Pro</b><h3>$199 USD / 月</h3><p>解鎖全部 10 筆 95+ 分名單＋五國話術＋短影音腳本</p><a id="proLink" class="btn" target="_blank">💳 立即美金訂閱 Pro</a></div>
-  <div class="box" style="border-color:#fbbf24"><b>企業版 Elite</b><h3>$499 USD / 月</h3><p>無限席次＋優先高分客戶＋客製爬蟲</p><a id="eliteLink" class="gold" target="_blank">💳 立即美金訂閱 Elite</a></div>
-</div>
-<div class="box" style="font-size:.8rem;color:#94a3b8">
-  📜 條款：美金月費訂閱制，扣款前 3 天自動提醒，隨時可取消下期扣款；數位算力服務一經開通概不退費（No Refunds）。© 2026 AI LeadGen Pro (Jui-Kuang Chu).
-</div>
-<script>
-const PRO_PAY_URL = "https://paypal.com";
-const ELITE_PAY_URL = "https://paypal.com";
 
-document.getElementById('proLink').href = PRO_PAY_URL;
-document.getElementById('eliteLink').href = ELITE_PAY_URL;
+<h3 style="margin:20px 0 8px;color:#fbbf24">💎 全球美金商業訂閱方案（利潤高效回報・一單即回本）</h3>
+<div class="grid" id="plans"></div>
+
+<div class="box" style="font-size:.8rem;color:#94a3b8">
+  📜 財務與法律條款：採美金月費訂閱制，系統將於每次扣款前 3 天自動發送通知；會員可隨時取消下期自動續訂；因提供即時雲端 AI 算力與商業數據，所有已支付之月費概不退費（No Refunds）。© 2026 AI LeadGen Pro (Jui-Kuang Chu).
+</div>
+
+<script>
+if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault(); deferredPrompt = e;
+  const b = document.getElementById('installBtn');
+  b.style.display = 'inline-block';
+  b.onclick = () => { deferredPrompt.prompt(); };
+});
+
+// 👇 申請好 PayPal 訂閱連結後，依序填入各方案的專屬收款網址：
+const PLANS = [
+  {name:"🎁 免費體驗版", price:"$0", desc:"免費領取前 10 筆 95+ 分高成交名單＋基礎短影音腳本", url:"#list", btn:"立即免費使用", gold:false},
+  {name:"🎬 影音獲客版 Video", price:"$49.9", desc:"無限生成五國語言爆款短影音腳本＋黃金3秒鉤子庫", url:"https://paypal.com", btn:"💳 訂閱 $49.9/月", gold:true},
+  {name:"🚀 業務入門版 Starter", price:"$99.9", desc:"解鎖每日 15 筆 95+ 分精準名單＋五國破冰話術", url:"https://paypal.com", btn:"💳 訂閱 $99.9/月", gold:false},
+  {name:"🔥 專業業務版 Pro", price:"$199.9", desc:"解鎖全部 25+ 筆高成交名單＋AI 跟進話術＋短影音腳本", url:"https://paypal.com", btn:"💳 訂閱 $199.9/月", gold:false},
+  {name:"⚡ 菁英團隊版 Growth", price:"$299.9", desc:"優先搶先看最新名單＋保險/傳直銷專屬高轉換話術庫", url:"https://paypal.com", btn:"💳 訂閱 $299.9/月", gold:false},
+  {name:"🏢 企業旗艦版 Business", price:"$399.9", desc:"多席次團隊共享＋全球跨市場開發＋階段性成交跟進", url:"https://paypal.com", btn:"💳 訂閱 $399.9/月", gold:true},
+  {name:"👑 全球總裁版 Elite", price:"$499.9", desc:"無限席次＋客製關鍵字爬蟲＋全自動獲客最高權限", url:"https://paypal.com", btn:"💳 訂閱 $499.9/月", gold:true}
+];
+
+document.getElementById('plans').innerHTML = PLANS.map(p => `
+  <div class="box" style="border-color:${p.gold?'#fbbf24':'#334155'}">
+    <b>${p.name}</b><h3>${p.price} <small style="font-size:.8rem;color:#94a3b8">USD / 月</small></h3>
+    <p style="font-size:.88rem;color:#cbd5e1;margin:8px 0 12px">${p.desc}</p>
+    <a href="${p.url}" ${p.url.startsWith('http')?'target="_blank"':''} class="${p.gold?'gold':'btn'}">${p.btn}</a>
+  </div>
+`).join('');
 
 let lang='zh_tw',vip=localStorage.getItem('v')==='1',leads=[];
 const T={
-  zh_tw:{h:'24H 全球 AI 自動獲客與短影音成交系統',c:'複製話術',u:'前往發問頁',l:'🔒 付費專屬 (輸入 VIP888 解鎖)'},
-  zh_cn:{h:'24H 全球 AI 自动获客与短视频成交系统',c:'复制话术',u:'前往提问页',l:'🔒 付费专属 (输入 VIP888 解锁)'},
-  en:{h:'24/7 Global AI Lead Gen & Short-Video System',c:'Copy Pitch',u:'View Post',l:'🔒 Pro Only (Enter VIP888)'},
-  ja:{h:'24時間稼働 AI見込み客獲得＆ショート動画成約システム',c:'コピー',u:'投稿を見る',l:'🔒 有料限定 (VIP888で解除)'},
-  ko:{h:'24시간 AI 자동 고객 발굴 및 숏폼 세일즈 시스템',c:'멘트 복사',u:'원문 보기',l:'🔒 유료 전용 (VIP888 입력)'}
+  zh_tw:{h:'24H 全球 AI 自動獲客與短影音成交系統',c:'複製話術',u:'前往發問頁',l:'🔒 第11筆起付費專屬 (輸入 VIP888 解鎖)'},
+  zh_cn:{h:'24H 全球 AI 自动获客与短视频成交系统',c:'复制话术',u:'前往提问页',l:'🔒 第11笔起付费专属 (输入 VIP888 解鎖)'},
+  en:{h:'24/7 Global AI Lead Gen & Short-Video System',c:'Copy Pitch',u:'View Post',l:'🔒 Pro Only from #11 (Enter VIP888)'},
+  ja:{h:'24時間稼働 AI見込み客獲得＆ショート動画成約システム',c:'コピー',u:'投稿を見る',l:'🔒 11件目以降は有料限定 (VIP888)'},
+  ko:{h:'24시간 AI 자동 고객 발굴 및 숏폼 세일즈 시스템',c:'멘트 복사',u:'원문 보기',l:'🔒 11번째부터 유료 전용 (VIP888)'}
 };
 document.querySelectorAll('#langs button').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('#langs button').forEach(x=>x.classList.remove('on'));
@@ -72,10 +101,10 @@ function unlock(){
 }
 function draw(){
   document.getElementById('h1').innerText=T[lang].h;
-  if(vip)document.getElementById('st').innerText='✅ VIP 已解鎖';
+  if(vip)document.getElementById('st').innerText='✅ VIP 已解鎖全部名單';
   document.getElementById('list').innerHTML=leads.map((x,i)=>{
-    const lock=!vip&&i>0,txt=x[lang]||x.zh_tw||x.en;
-    return `<div class="box"><small style="color:#38bdf8">🔥 AI 成交指數 ${x.score}/100</small><h4>${x.title}</h4><p class="${lock?'blur':''}">${txt}</p>${lock?`<small style="color:#fbbf24">${T[lang].l}</small>`:`<button class="btn" onclick="navigator.clipboard.writeText(\`${txt.replace(/`/g,'')}\`);this.innerText='✅'">${T[lang].c}</button> <a href="${x.url}" target="_blank" style="color:#38bdf8;margin-left:8px">${T[lang].u}</a>`}</div>`;
+    const lock=!vip&&i>=10,txt=x[lang]||x.zh_tw||x.en;
+    return `<div class="box"><small style="color:#38bdf8">🔥 #${i+1} 成交指數 ${x.score}/100</small><h4>${x.title}</h4><p class="${lock?'blur':''}">${txt}</p>${lock?`<small style="color:#fbbf24">${T[lang].l}</small>`:`<button class="btn" onclick="navigator.clipboard.writeText(\`${txt.replace(/`/g,'')}\`);this.innerText='✅'">${T[lang].c}</button> <a href="${x.url}" target="_blank" style="color:#38bdf8;margin-left:8px">${T[lang].u}</a>`}</div>`;
   }).join('');
 }
 function vid(){
@@ -84,7 +113,7 @@ function vid(){
 }
 fetch('leads.json?t='+Date.now()).then(r=>r.json()).then(d=>{
   leads=d.leads||[];
-  document.getElementById('tm').innerText='🟢 雲端同步時間：'+new Date(d.updated_at*1000).toLocaleString();
+  document.getElementById('tm').innerText=`🟢 雲端同步時間：${new Date(d.updated_at*1000).toLocaleString()}（共 ${leads.length} 筆 95+ 分名單）`;
   draw();
 });
 </script>
