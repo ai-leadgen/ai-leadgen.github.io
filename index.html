@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI LeadGen Pro | Global AI Sales System</title>
+<meta name="theme-color" content="#0f172a">
+<link rel="manifest" href="data:application/manifest+json,{&quot;name&quot;:&quot;AI LeadGen Pro&quot;,&quot;short_name&quot;:&quot;LeadGen&quot;,&quot;start_url&quot;:&quot;.&quot;,&quot;display&quot;:&quot;standalone&quot;,&quot;background_color&quot;:&quot;#0f172a&quot;,&quot;theme_color&quot;:&quot;#3b82f6&quot;}">
+<style>
+  :root { --bg: #0f172a; --card: #1e293b; --text: #f8fafc; --accent: #3b82f6; --gold: #f59e0b; }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+  body { background: var(--bg); color: var(--text); line-height: 1.6; padding: 16px; max-width: 900px; margin: auto; }
+  header { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #334155; }
+  select, button, input { padding: 8px 12px; border-radius: 6px; border: 1px solid #475569; background: var(--card); color: var(--text); font-size: 14px; }
+  button { background: var(--accent); border: none; font-weight: bold; cursor: pointer; }
+  button.gold { background: var(--gold); color: #000; }
+  .hero { text-align: center; padding: 40px 10px; }
+  .hero h1 { font-size: 28px; margin-bottom: 12px; color: #60a5fa; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 24px 0; }
+  .card { background: var(--card); padding: 20px; border-radius: 10px; border: 1px solid #334155; }
+  .price { font-size: 32px; font-weight: bold; color: var(--gold); margin: 10px 0; }
+  .badge { background: #334155; padding: 2px 8px; border-radius: 4px; font-size: 12px; }
+  .lead-item { border-bottom: 1px solid #334155; padding: 12px 0; }
+  .hidden { display: none; }
+  footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid #334155; font-size: 12px; color: #94a3b8; }
+</style>
+</head>
+<body>
+
+<header>
+  <div><strong>⚡ AI LeadGen Pro</strong> <span class="badge">PWA</span></div>
+  <div>
+    <select id="lang" onchange="setLang(this.value)">
+      <option value="zh-TW">繁體中文</option>
+      <option value="zh-CN">简体中文</option>
+      <option value="en">English</option>
+      <option value="ja">日本語</option>
+      <option value="ko">한국어</option>
+    </select>
+    <button onclick="toggleModal('loginBox')" id="btnLogin">會員登入</button>
+  </div>
+</header>
+
+<div id="loginBox" class="card hidden" style="margin-top:16px;">
+  <h3 id="t_login_title">會員與後台驗證</h3>
+  <p style="font-size:13px; color:#94a3b8; margin:8px 0;">輸入測試通行碼 <code>VIP888</code> 體驗付費會員與管理後台（正式上線後自動綁定金流訂單號）</p>
+  <input type="text" id="vipCode" placeholder="輸入通行碼 (VIP888)">
+  <button onclick="login()">確認進入</button>
+</div>
+
+<section class="hero">
+  <h1 id="t_hero_title">24小時全自動 AI 陌生開發與短影音獲客系統</h1>
+  <p id="t_hero_sub">精準過濾全球高意向客戶（保險、傳直銷、中小企業），一鍵生成五國語言破冰話術與吸睛短影音腳本，讓客戶主動找上門。</p>
+</section>
+
+<!-- 收費方案 -->
+<section class="grid">
+  <div class="card">
+    <h3 id="t_p1_name">專業業務版 (Pro)</h3>
+    <div class="price">$99 <span style="font-size:14px">/ 月 (USD)</span></div>
+    <p id="t_p1_desc">✔ 每日自動抓取全球精準發問名單<br>✔ AI 階段性破冰與成交跟進話術<br>✔ 每日 10 組爆款短影音腳本生成</p><br>
+    <button style="width:100%" onclick="subscribe(99)">立即訂閱開通</button>
+  </div>
+  <div class="card" style="border-color: var(--gold);">
+    <h3 id="t_p2_name">企業團隊旗艦版 (Enterprise)</h3>
+    <div class="price">$299 <span style="font-size:14px">/ 月 (USD)</span></div>
+    <p id="t_p2_desc">✔ 無限量即時爬蟲與多國文化切換<br>✔ 全自動 AI 客戶情緒分析與跟進排程<br>✔ 無限量短影音獲客流水線 + 團隊後台</p><br>
+    <button class="gold" style="width:100%" onclick="subscribe(299)">立即升級旗艦版</button>
+  </div>
+</section>
+
+<!-- 會員專屬操作區 (預設鎖定，登入 VIP888 解鎖) -->
+<section id="memberArea" class="card hidden">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <h2 id="t_mem_title">🚀 AI 獲客與短影音戰情室</h2>
+    <span class="badge" style="color:#4ade80;">● 雲端 24H 自動運作中</span>
+  </div>
+
+  <!-- 階段 1: 短影音獲客生成器 -->
+  <div style="margin:20px 0; padding:16px; background:#0f172a; border-radius:8px;">
+    <h4 id="t_vid_title">🎬 一鍵生成吸睛短影音獲客腳本</h4>
+    <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
+      <input type="text" id="nicheInput" placeholder="輸入你的行業 (如: 保險規劃、美業、跨境電商)" style="flex:1;">
+      <button onclick="genVideoScript()">生成 30 秒爆款腳本</button>
+    </div>
+    <pre id="scriptOutput" style="white-space:pre-wrap; margin-top:12px; font-size:13px; color:#cbd5e1;"></pre>
+  </div>
+
+  <!-- 階段 2: 雲端自動抓取的精準名單 -->
+  <div>
+    <h4 id="t_lead_title">🎯 雲端自動過濾高意向客戶名單 (即時讀取 leads.json)</h4>
+    <div id="leadsList" style="margin-top:10px;">載入雲端名單中...</div>
+  </div>
+</section>
+
+<!-- 法律、財務與訂閱規則 -->
+<footer>
+  <p id="t_legal">
+    <strong>【訂閱與法律條款】</strong> 本系統為數位自動化軟體服務（SaaS），以美金（USD）計價。為保障系統算力與資料版權，<strong>月費一經扣款恕不退費</strong>；您可隨時於會員後台一鍵取消下期自動續訂，系統將於<strong>每次扣款日前 3 天自動發送 Email 提醒</strong>。禁止將抓取資料用於違法垃圾訊息發送。
+  </p>
+  <p style="margin-top:8px;">© 2026 AI LeadGen Pro. All Rights Reserved. | 財務與企業合規聲明 | 隱私權政策</p>
+</footer>
+
+<script>
+const i18n = {
+  "zh-TW": { hero: "24小時全自動 AI 陌生開發與短影音獲客系統", sub: "精準過濾全球高意向客戶（保險、傳直銷、中小企業），一鍵生成五國語言破冰話術與吸睛短影音腳本。", login: "會員登入", p1: "專業業務版 (Pro)", p2: "企業團隊旗艦版 (Enterprise)" },
+  "zh-CN": { hero: "24小时全自动 AI 陌生开发与短视频获客系统", sub: "精准过滤全球高意向客户（保险、直销、中小企业），一键生成五国语言破冰话术与吸睛短视频脚本。", login: "会员登录", p1: "专业销售版 (Pro)", p2: "企业团队旗舰版 (Enterprise)" },
+  "en": { hero: "24/7 Autonomous AI Lead Gen & Short-Video System", sub: "Filter high-intent global prospects (Insurance, Direct Sales, SMBs) and generate localized outreach & viral video scripts.", login: "Member Login", p1: "Pro Sales Plan", p2: "Enterprise Team Plan" },
+  "ja": { hero: "24時間全自動 AI 新規開拓＆ショート動画集客システム", sub: "保険・ネットワークビジネス・中小企業の見込み客を自動抽出し、成約トークと動画台本をワンクリック生成。", login: "会員ログイン", p1: "プロ営業プラン", p2: "法人・チーム最上位プラン" },
+  "ko": { hero: "24시간 전자동 AI 신규 고객 발굴 및 숏폼 마케팅 시스템", sub: "보험, 네트워크 마케팅, 중소기업의 고관여 잠재고객을 자동 필터링하고 맞춤형 영업 멘트와 숏폼 대본을 생성합니다.", login: "회원 로그인", p1: "프로 세일즈 플랜", p2: "기업 팀 플래그십 플랜" }
+};
+
+function setLang(l) {
+  const d = i18n[l] || i18n["zh-TW"];
+  document.getElementById("t_hero_title").innerText = d.hero;
+  document.getElementById("t_hero_sub").innerText = d.sub;
+  document.getElementById("btnLogin").innerText = d.login;
+  document.getElementById("t_p1_name").innerText = d.p1;
+  document.getElementById("t_p2_name").innerText = d.p2;
+}
+
+function toggleModal(id) { document.getElementById(id).classList.toggle("hidden"); }
+
+function login() {
+  if (document.getElementById("vipCode").value.trim().toUpperCase() === "VIP888") {
+    document.getElementById("loginBox").classList.add("hidden");
+    document.getElementById("memberArea").classList.remove("hidden");
+    loadLeads();
+  } else { alert("通行碼錯誤！測試請輸入 VIP888"); }
+}
+
+function subscribe(usd) {
+  alert(`即將前往美金 $${usd}/月 安全結帳頁面。\n提醒：訂閱后可隨時取消下期扣款，扣款前 3 天將自動通知您。`);
+}
+
+function genVideoScript() {
+  const niche = document.getElementById("nicheInput").value || "商業顧問";
+  document.getElementById("scriptOutput").innerText = 
+`【0-3秒 黃金鉤子】：做「${niche}」還在每天盲目找客戶？難怪你這麼累！
+【4-15秒 痛點共鳴】：傳統開發被拒絕 99 次才成交 1 次，真正的頂尖高手早就用 AI 讓客戶主動私訊了。
+【16-25秒 價值展示】：只要設定好目標受眾，系統 24 小時幫你找出正在發問的精準客戶，連破冰第一句話都幫你寫好。
+【26-30秒 行動呼籲】：點擊主頁連結領取「${niche}專屬獲客名單」，讓系統今天開始替你賺錢！`;
+}
+
+async function loadLeads() {
+  const box = document.getElementById("leadsList");
+  try {
+    const res = await fetch("./leads.json?t=" + Date.now());
+    if (!res.ok) throw new Error();
+    const data = await res.json();
+    box.innerHTML = data.map(item => `
+      <div class="lead-item">
+        <strong>📌 ${item.title || "潛在客戶需求"}</strong> <span class="badge">${item.source || "全球社群"}</span>
+        <p style="font-size:13px; color:#94a3b8; margin:4px 0;">${item.summary || item.content || ""}</p>
+        <div style="font-size:13px; color:#60a5fa;">💡 AI 建議破冰話術：${item.pitch || "您好，看到您剛才提到的需求，我們剛好有免費工具可以協助您解決..."}</div>
+      </div>
+    `).join("");
+  } catch (e) {
+    box.innerHTML = "<p style='color:#fbbf24;'>目前正在等待雲端爬蟲寫入第一批 leads.json 名單（請至 Actions 執行一次工作流程即可看到即時資料）。</p>";
+  }
+}
+</script>
+</body>
+</html>
