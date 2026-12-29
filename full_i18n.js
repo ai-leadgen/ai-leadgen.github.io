@@ -135,7 +135,8 @@ openAdmin = function(){
 
 const prevDraw2 = draw;
 draw = function(){ prevDraw2(); applyFullLang(); };
-applyFullLang();// 3. 徹底作廢公開測試碼（VIP20/VIP888等），隱藏任何密碼提示
+applyFullLang();
+
 unlock = function(){
   const v = document.getElementById('key').value.trim();
   const errMsgs = {
@@ -145,7 +146,6 @@ unlock = function(){
     ja: "❌ 無効なアクセスキーです！プランをご購読の上、専用キーを取得してください。",
     ko: "❌ 유효하지 않은 액세스 키입니다! 플랜을 구독하여 전용 키를 발급받으세요."
   };
-  // 僅限老闆專屬私有金鑰（可依需求修改或新增發給付費客戶的金鑰）
   if(v === 'DI-PRO-2026-50') vip = 50;
   else if(v === 'DI-PRO-2026-40') vip = 40;
   else if(v === 'DI-PRO-2026-30') vip = 30;
@@ -153,4 +153,5 @@ unlock = function(){
   else return alert(errMsgs[lang] || errMsgs.zh_tw);
   localStorage.setItem('vip', vip); sync(); draw();
 };
+
 
