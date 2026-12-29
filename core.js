@@ -143,3 +143,25 @@ function legal(type){
 }
 
 function openAdmin(){ if(prompt('管理員密碼 (預設: ADMIN888)：')!=='ADMIN888') return alert('密碼錯誤'); openM('adminModal'); tab('dash'); }
+function csv(){
+  const rows=[['Time','User','Deal','Share10','Ops20','Net70','Note'],...deals.map(d=>[d.time,d.user,d.amt,d.s10,d.c20,d.n70,d.note])];
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.join(',')).join('\n')],{type:'text/csv'})); a.download='finance-70net.csv'; a.click();
+}
+
+function tab(t){
+  const ms=JSON.parse(localStorage.getItem('ai_members')||'[]'), gross=deals.reduce((s,d)=>s+d.amt,0);
+  const s10=+(gross*0.1).toFixed(2), c20=+(gross*0.2).toFixed(2), n70=+(gross*0.7).toFixed(2), el=document.getElementById('ab');
+  if(t==='dash') el.innerHTML=`<div class="box">會員：<b>${ms.length}</b>｜同意廣告：<b>${ms.filter(m=>m.agree).length}</b>｜總成交：<b>$${gross}</b>｜10%分潤：<b style="color:#fbbf24">$${s10}</b>｜70%淨利：<b style="color:#4ade80">$${n70}</b></div>`;
+  else if(t==='mem') el.innerHTML=`<div class="box">${ms.map((m,i)=>`${i+1}. ${m.name}(${m.email}) | 碼:${m.code} | 提醒:${m.rem} | 扣款:${m.nxt}`).join('<br>')||'尚無會員'}</div>`;
+  else if(t==='fin') el.innerHTML=`<div class="box">總營收 <b>$${gross}</b> － 10%分潤 <b>$${s10}</b> － 20%營運 <b>$${c20}</b> ＝ <b>70%淨利 $${n70}</b> <button class="gold" onclick="csv()">📥匯出CSV</button><hr style="margin:6px 0;border-color:#334155">${deals.map(d=>`[${d.time}] ${d.user} $${d.amt} → 分潤$${d.s10} / 淨利$${d.n70}`).join('<br>')||'無紀錄'}</div>`;
+  else if(t==='msg') el.innerHTML=`<div class="box">${msgs.map(m=>`[${m.cat}] <b>${m.sub}</b>(${m.em}): ${m.body}`).join('<br>')||'無訊息'}</div>`;
+  else if(t==='ann') el.innerHTML=`<div class="box"><input id="at" placeholder="標題"><textarea id="ab2" placeholder="內容"></textarea><button class="btn" onclick="anns.unshift({time:new Date().toLocaleDateString(),title:document.getElementById('at').value,body:document.getElementById('ab2').value});localStorage.setItem('ai_anns',JSON.stringify(anns));alert('✅已發布')">發布</button></div>`;
+  else if(t==='pay') el.innerHTML=`<div class="box">PayPal 預設：https://paypal.com｜狀態：<b>${PAY_ON?'🟢已開通':'🟡預留未開通'}</b> <button class="gold" onclick="PAY_ON=!PAY_ON;localStorage.setItem('pay_on',PAY_ON?'1':'0');tab('pay')">切換開關</button></div>`;
+}
+
+sync(); draw();
+fetch('leads.json?t='+Date.now()).then(r=>r.json()).then(d=>{
+  leads=d.leads||[];
+  document.getElementById('tm').innerText='🟢 雲端同步時間：'+new Date(d.updated_at*1000).toLocaleString();
+  draw();
+});
