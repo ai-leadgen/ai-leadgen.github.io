@@ -1,55 +1,55 @@
 {
-  "updated_at": 1798548738,
+  "updated_at": 1798560366,
   "leads": [
     {
-      "title": "What's exposed on 250 YC startups' attack surfaces?",
-      "url": "https://ycombinator.com51099522",
+      "title": "Ask HN: Why Build a Software Factory?",
+      "url": "https://ycombinator.com51103021",
       "score": 95,
-      "zh_tw": "您好，注意到您關注新創企業的安全漏洞與攻擊面。在快速擴張期，中小企業不僅需要資安防護，更需完善的企業風險與員工團險規劃來確保營運韌性。不知您目前對團隊的風險管理有何規劃？",
-      "zh_cn": "您好，注意到您关注初创企业的安全漏洞与攻击面。在快速扩张期，中小企业不仅需要资安防护，更需完善的企业风险与员工团险规划来确保营运韧性。不知您目前对团队的风险管理有何规划？",
-      "en": "Hi, noticed your interest in startup attack surfaces. During rapid scaling, SMEs need not only cybersecurity but also comprehensive corporate risk and employee group insurance. How are you currently planning your team's risk management?",
-      "ja": "こんにちは。スタートアップのセキュリティリスクや脆弱性に関心を持たれていると拝見しました。急拡大期の中小企業には、サイバー対策だけでなく、従業員の団体保険や企業リスク管理が不可欠です。現在、どのようにリスク対策をされていますか？",
-      "ko": "안녕하세요. 스타트업의 보안 취약점과 공격 표면에 관심을 갖고 계신 것을 보았습니다. 급성장기 중소기업에는 사이버 보안뿐만 아니라 임직원 단체보험과 기업 리스크 관리가 필수적입니다. 현재 팀의 리스크 관리를 어떻게 계획하고 계신가요?"
+      "zh_tw": "您好，關注到您對建立軟體工廠的討論。對於中小企業與新創團隊而言，如何將開發流程規模化並降低營運與人才風險是關鍵。我們專門協助企業優化營運結構與風險管理，期待能與您交流！",
+      "zh_cn": "您好，关注到您对建立软件工厂的讨论。对于中小企业与初创团队而言，如何将开发流程规模化并降低运营与人才风险是关键。我们专门协助企业优化运营结构与风险管理，期待能与您交流！",
+      "en": "Hi there, I saw your discussion on building a software factory. For SMBs and startups, scaling development while mitigating operational and human resource risks is critical. We specialize in business structure optimization and risk management—let's connect!",
+      "ja": "こんにちは。「ソフトウェア工場」の構築に関する議論を拝見しました。中小企業やスタートアップにとって、開発のスケール化と運用・人材リスクの軽減は極めて重要です。当社は企業の運営構造最適化とリスク管理を支援しております。ぜひお話ししましょう！",
+      "ko": "안녕하세요, 소프트웨어 팩토리 구축에 관한 토론을 흥미롭게 보았습니다. 중소기업과 스타트업에게는 개발 프로세스를 확장하는 동시에 운영 및 인력 리스크를 줄이는 것이 핵심입니다. 저희는 기업의 운영 구조 최적화와 리스크 관리를 전문으로 하고 있으니, 꼭 한번 이야기 나누고 싶습니다!"
     },
     {
-      "title": "WriteRaft -A private writing app for mapping your life in stages",
-      "url": "https://ycombinator.com51102748",
+      "title": "Ask HN: Do you feel confident shipping AI coded features without reviewing it?",
+      "url": "https://ycombinator.com51105312",
       "score": 90,
-      "zh_tw": "您好！很欣賞您開發的個人生命階段對話與寫作工具。對於這類充滿願景的個人成長事業，若能結合系統化的教練諮詢或直銷模式拓展用戶社群，將能加速規模化。期待能與您交流！",
-      "zh_cn": "您好！很欣赏您开发的个人生命阶段对话与写作工具。对于这类充满愿景的个人成长事业，若能结合系统化的教练咨询或直销模式拓展用户社群，将能加速规模化。期待能与您交流！",
-      "en": "Hi! I really admire your personal life-mapping writing app. For such visionary personal growth ventures, combining systematic coaching or direct sales models to expand user communities could accelerate scaling. Let's connect!",
-      "ja": "こんにちは！開発された人生のステージをマッピングするプライベート執筆アプリ、素晴らしいですね。こうしたビジョンある自己成長事業に、体系的なコーチングや直銷（ダイレクトセールス）モデルを組み合わせてコミュニティを拡大すれば、スケールを加速できるはずです。ぜひお話ししましょう！",
-      "ko": "안녕하세요! 개발하신 인생 단계 매핑 프라이빗 글쓰기 앱이 매우 인상적입니다. 이러한 비전 있는 개인 성장 사업에 체계적인 코칭이나 다단계/디렉트 셀링 모델을 결합해 사용자 커뮤니티를 확장하면 성장을 가속화할 수 있습니다. 소통 나누고 싶습니다!"
+      "zh_tw": "哈囉！看到您對於不經審查就部署AI程式碼的風險感到擔憂。在中小企業導入自動化技術時，品質管控與專業責任險等風險轉嫁機制至關重要。我們能為您的企業提供全方位的保障方案，歡迎聊聊！",
+      "zh_cn": "哈喽！看到您对于不经审查就部署AI代码的风险感到担忧。在中小企业导入自动化技术时，质量管控与专业责任险等风险转嫁机制至关重要。我们能为您的企业提供全方位的保障方案，欢迎聊聊！",
+      "en": "Hi! I noticed your concern about shipping AI-generated code without review. When SMBs adopt automation, quality control and risk transfer mechanisms like professional indemnity insurance are vital. We help businesses secure robust protection—let's chat!",
+      "ja": "こんにちは！AI生成コードをレビューなしでデプロイすることのリスクに関するご懸念を拝見しました。中小企業が自動化を導入する際、品質管理や賠償責任保険などのリスク移転策は不可欠です。当社は包括的な保護プランをご提供できます。ぜひお話ししましょう！",
+      "ko": "안녕하세요! AI가 작성한 코드를 검토 없이 배포하는 것에 대한 우려를 인상 깊게 보았습니다. 중소기업이 자동화를 도입할 때 품질 관리와 전문인배상책임보험 같은 리스크 이전 메커니즘이 매우 중요합니다. 저희가 귀사에 완벽한 보장 솔루션을 제공해 드릴 수 있으니 편하게 연락 주세요!"
     },
     {
-      "title": "Building a \"real changelog\" website for proprietary firmware, thoughts?",
-      "url": "https://ycombinator.com51099403",
+      "title": "Ask HN: What are you afraid of code-security wise?",
+      "url": "https://ycombinator.com51104724",
       "score": 88,
-      "zh_tw": "您好，看到您在探討專有韌體的「真實更新日誌」建置。對於專注於產品研發的中小企業來說，如何精準對接市場需求與法規遵循至關重要。我們有豐富的中小企業服務經驗，或許能為您的產品化之路提供支援。",
-      "zh_cn": "您好，看到您在探讨专有固件的“真实更新日志”建置。对于专注于产品研发的中小企业来说，如何精准对接市场需求与法规遵循至关重要。我们有丰富的中小企业服务经验，或许能为您的产品化之路提供支援。",
-      "en": "Hi, saw your discussion on building a 'real changelog' for proprietary firmware. For SMEs focused on R&D, aligning with market needs and compliance is crucial. We have extensive SME service experience and could support your productization journey.",
-      "ja": "こんにちは。独自ファームウェアの「リアルな変更履歴」サイト構築についての議論を拝見しました。R&Dに注力する中小企業にとって、市場ニーズやコンプライアンスへの適合は極めて重要です。当社の中小企業向けサービス経験が、製品化の道のりにお役に立てるかと存じます。",
-      "ko": "안녕하세요. 프라이프리(proprietary) 펌웨어를 위한 '실제 변경로그' 사이트 구축에 대한 토론을 보았습니다. R&D에 집중하는 중소기업에게 시장 수요와 컴플라이언스 대응은 매우 중요합니다. 당사의 중소기업 서비스 경험이 귀하의 제품화 여정에 도움을 드릴 수 있습니다."
+      "zh_tw": "您好，拜讀了您對程式碼資安隱患的提問。資安風險往往會直接轉化為企業的財務與法律危機。我們專為中小企業提供資安防護與企業風險管理服務，協助團隊無後顧之憂地成長，期待與您交流！",
+      "zh_cn": "您好，拜读了您对代码资安隐患的提问。资安风险往往会直接转化为企业的财务与法律危机。我们专为中小企业提供资安防护与企业风险管理服务，协助团队无后顾之忧地成长，期待与您交流！",
+      "en": "Hello, I read your question regarding code security fears. Security vulnerabilities often translate directly into financial and legal crises for businesses. We specialize in cybersecurity and corporate risk management for SMBs—let's connect!",
+      "ja": "こんにちは。コードのセキュリティ脆弱性に関するご質問を興味深く拝見しました。セキュリティリスクはしばしば企業の財務や法的危機に直結します。当社は中小企業向けにセキュリティ対策とリスク管理サービスを提供し、チームの安心な成長をサポートしています。ぜひ情報交換させてください！",
+      "ko": "안녕하세요, 코드 보안 취약점에 대한 우문을 인상 깊게 읽었습니다. 보안 리스크는 종종 기업의 재무 및 법적 위기로 직결됩니다. 저희는 중소기업을 위한 보안 및 기업 리스크 관리 서비스를 전문으로 하며 팀의 안심 성장을 돕고 있습니다. 소통의 기회가 있기를 바랍니다!"
     },
     {
-      "title": "Ask HN: Can I automatically crawl and translate with AI?",
-      "url": "https://ycombinator.com51099120",
+      "title": "Ask HN: With cheap cracked LLMs – will jailbreaking \"freemium\" services bloom?",
+      "url": "https://ycombinator.com51104172",
       "score": 85,
-      "zh_tw": "您好！注意到您正在研究AI自動化爬蟲與翻譯技術。這類技術非常適合用來優化中小企業的全球市場開發流程。我們在協助企業數位轉型與業務自動化方面頗有心得，期待與您交流！",
-      "zh_cn": "您好！注意到您正在研究AI自动化爬虫与翻译技术。这类技术非常适合用来优化中小企业全球市场开发流程。我们在协助企业数字化转型与业务自动化方面颇有心得，期待与您交流！",
-      "en": "Hi! Noticed you're exploring automated web crawling and AI translation. Such tech is great for optimizing SME global market expansion workflows. We specialize in enterprise digital transformation and business automation—let's chat!",
-      "ja": "こんにちは！AIを活用した自動クローリングと翻訳技術の研究をされているとのことですね。この技術は中小企業のグローバル市場開拓ワークフローの最適化に最適です。企業のデジタルトランスフォーメーションと業務自動化支援の知見について、ぜひ意見交換させてください！",
-      "ko": "안녕하세요! AI 자동 크롤링과 번역 기술을 연구 중이신 것을 확인했습니다. 이러한 기술은 중소기업의 글로벌 시장 개척 워크플로우를 최적화하는 데 매우 유용합니다. 기업 디지털 전환 및 비즈니스 자동화 지원 경험을 바탕으로 소통 나누고 싶습니다!"
+      "zh_tw": "嗨！關於您提到破解版LLM可能帶來的訂閱服務安全與商業模式衝擊，這對許多數位服務的中小企業是一大挑戰。我們協助企業建立更穩健的商業防護網與團隊激勵機制，歡迎進一步探討合作可能！",
+      "zh_cn": "嗨！关于您提到破解版LLM可能带来的订阅服务安全与商业模式冲击，这对许多数字服务的中小企业是一大挑战。我们协助企业建立更稳健的商业防护网与团队激励机制，欢迎进一步探讨合作可能！",
+      "en": "Hi there! Regarding your point on how cheap cracked LLMs might impact freemium service security and business models, this poses a major challenge for SMBs in digital services. We help businesses build robust commercial safeguards and incentive networks—let's talk!",
+      "ja": "こんにちは！クラック版LLMがフリーミアムサービスのセキュリティやビジネスモデルに与える影響についてのご指摘は、多くのデジタルサービス企業にとって大きな課題です。当社は企業が堅牢なビジネス防御網を構築するサポートをしております。ぜひ協業の可能性についてお話ししましょう！",
+      "ko": "안녕하세요! 크랙된 LLM이 프리미엄 서비스 보안과 비즈니스 모델에 미칠 영향에 대한 통찰이 인상적입니다. 이는 디지털 서비스를 운영하는 중소기업들에게 큰 도전 과제입니다. 저희는 기업이 견고한 비즈니스 방어망을 구축하도록 돕고 있으니 협력 방안에 대해 이야기 나눠봐요!"
     },
     {
-      "title": "Ask HN: AI companies making programming languages is a conflict of interest, no?",
-      "url": "https://ycombinator.com51102737",
+      "title": "Ask HN: Is there no reason to keep learning how to code?",
+      "url": "https://ycombinator.com51102053",
       "score": 82,
-      "zh_tw": "您好，對於您提到AI公司推出程式語言的利益衝突觀點深表認同。在技術變革快速的時代，企業主更需要提前布局合規、資安與關鍵人員風險轉嫁。不知您對公司的長期風險規劃有何看法？",
-      "zh_cn": "您好，对于您提到AI公司推出编程语言的利益冲突观点深表认同。在技术变革快速的时代，企业主更需要提前布局合规、资安与关键人员风险转嫁。不知您对公司的长期风险规划有何看法？",
-      "en": "Hi, I completely agree with your take on the conflict of interest of AI companies making programming languages. In this fast-changing tech era, business owners need to proactively plan for compliance, cybersecurity, and key-person risk transfer. What's your view on long-term risk planning?",
-      "ja": "こんにちは。AI企業がプログラミング言語を作る際の利益衝突に関するご意見に深く共感いたします。技術変革の早い時代において、経営者にはコンプライアンス、セキュリティ、キーマンリスクの移転への早期対応が求められます。長期的なリスク計画についてどうお考えですか？",
-      "ko": "안녕하세요. AI 기업이 프로그래밍 언어를 만드는 것의 이해상충에 대한 시각에 깊이 공감합니다. 기술 변화가 빠른 시대일수록 경영자는 컴플라이언스, 보안, 핵심 인력 리스크 이전 등을 선제적으로 대비해야 합니다. 장기적인 리스크 계획에 대해 어떻게 생각하시나요?"
+      "zh_tw": "您好，看到您探討「是否還有必要學習寫程式」的深層焦慮。在AI時代，職涯轉型與斜槓發展是許多專業人士的必修課。我們在人才賦能與通路拓展領域擁有豐富經驗，能協助您開創多元職涯新可能，歡迎交流！",
+      "zh_cn": "您好，看到您探讨“是否还有必要学习写代码”的深层焦虑。在AI时代，职业转型与斜杠发展是许多专业人士的必修课。我们在人才赋能与通路拓展领域拥有丰富经验，能协助您开创多元职业新可能，欢迎交流！",
+      "en": "Hello, I saw your discussion on whether there's still a reason to learn to code. In the AI era, career transformation and diversification are essential for professionals. We specialize in talent empowerment and channel development to help create new career pathways—let's connect!",
+      "ja": "こんにちは。「プログラミングを学び続ける理由はあるのか」という深いご懸念についての議論を拝見しました。AI時代において、キャリアのトランスフォーメーションは多くのプロフェッショナルにとって必須です。当社は人材エンパワーメントの分野で豊富な実績があり、新たなキャリアの可能性を切り拓くサポートをしています。ぜひお話ししましょう！",
+      "ko": "안녕하세요, '코딩을 계속 배워야 할 이유가 있는가'에 대한 깊은 고민을 엿보았습니다. AI 시대에 커리어 전환과 다각화는 필수적입니다. 저희는 인재 역량 강화 및 네트워크 구축 분야에서 풍부한 경험을 바탕으로 새로운 커리어 가능성을 열어드리고 있으니, 꼭 이야기 나눠보시죠!"
     }
   ]
 }
