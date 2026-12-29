@@ -1,180 +1,83 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0f172a" />
-  <title>AI LeadGen Pro | Global AI Sales & Short-Video Engine</title>
-  <style>
-    :root { --bg:#0f172a; --card:#1e293b; --accent:#38bdf8; --gold:#fbbf24; --text:#f8fafc; --muted:#94a3b8; }
-    * { box-sizing:border-box; margin:0; padding:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
-    body { background:var(--bg); color:var(--text); line-height:1.6; padding-bottom:60px; }
-    .container { max-width:1040px; margin:0 auto; padding:20px; }
-    header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; padding:16px 0; border-bottom:1px solid #334155; }
-    .brand { font-size:1.4rem; font-weight:800; color:var(--accent); letter-spacing:0.5px; }
-    .lang-bar button { background:var(--card); color:var(--text); border:1px solid #334155; padding:6px 10px; border-radius:6px; cursor:pointer; font-size:0.85rem; margin-left:4px; }
-    .lang-bar button.active { background:var(--accent); color:#0f172a; font-weight:700; border-color:var(--accent); }
-    .hero { text-align:center; padding:36px 16px; }
-    .hero h1 { font-size:2rem; margin-bottom:12px; background:linear-gradient(90deg,#38bdf8,#fbbf24); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
-    .hero p { color:var(--muted); max-width:680px; margin:0 auto 20px; }
-    .vip-box { background:var(--card); border:1px solid #334155; border-radius:12px; padding:16px; display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:10px; margin-bottom:28px; }
-    .vip-box input { padding:10px 14px; border-radius:8px; border:1px solid #475569; background:#0f172a; color:#fff; width:200px; }
-    .btn { background:var(--accent); color:#0f172a; border:none; padding:10px 18px; border-radius:8px; font-weight:700; cursor:pointer; }
-    .btn-gold { background:var(--gold); color:#0f172a; }
-    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:16px; margin-bottom:36px; }
-    .card { background:var(--card); border:1px solid #334155; border-radius:12px; padding:20px; position:relative; }
-    .badge { display:inline-block; background:#0284c7; color:#fff; font-size:0.75rem; padding:3px 8px; border-radius:99px; font-weight:700; margin-bottom:8px; }
-    .pitch { background:#0f172a; border-left:3px solid var(--accent); padding:12px; border-radius:6px; margin:12px 0; font-size:0.95rem; }
-    .blur { filter:blur(5px); user-select:none; pointer-events:none; }
-    .section-title { font-size:1.3rem; margin:28px 0 14px; border-left:4px solid var(--gold); padding-left:10px; }
-    .pricing-card { border:1px solid #475569; text-align:center; }
-    .price { font-size:2rem; font-weight:800; color:var(--gold); margin:10px 0; }
-    .legal { background:#020617; border:1px solid #1e293b; border-radius:10px; padding:18px; font-size:0.85rem; color:var(--muted); margin-top:30px; }
-    .status-tag { font-size:0.85rem; color:#4ade80; margin-bottom:12px; }
-  </style>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI LeadGen Pro</title>
+<style>
+body{background:#0f172a;color:#f8fafc;font-family:sans-serif;max-width:960px;margin:auto;padding:16px;line-height:1.5}
+.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;border-bottom:1px solid #334155;padding-bottom:12px}
+button{background:#1e293b;color:#fff;border:1px solid #475569;padding:6px 10px;border-radius:6px;cursor:pointer}
+button.on,.btn{background:#38bdf8;color:#0f172a;font-weight:bold;border:none}
+.gold{background:#fbbf24;color:#0f172a;font-weight:bold;border:none}
+.box{background:#1e293b;padding:16px;border-radius:10px;margin:14px 0;border:1px solid #334155}
+input{padding:8px;border-radius:6px;border:1px solid #475569;background:#0f172a;color:#fff}
+.blur{filter:blur(5px);user-select:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+</style>
 </head>
 <body>
-<div class="container">
-  <header>
-    <div class="brand">⚡ AI LeadGen Pro</div>
-    <div class="lang-bar" id="langBar">
-      <button data-lang="zh_tw" class="active">繁體中文</button>
-      <button data-lang="zh_cn">简体中文</button>
-      <button data-lang="en">English</button>
-      <button data-lang="ja">日本語</button>
-      <button data-lang="ko">한국어</button>
-    </div>
-  </header>
-
-  <section class="hero">
-    <h1 id="t_title">24H 全球 AI 自動獲客與短影音成交系統</h1>
-    <p id="t_sub">專為保險、傳直銷與中小企業打造：AI 自動篩選精準客戶、生成五國破冰話術與吸睛短影音腳本，一單即回本。</p>
-    <div class="vip-box">
-      <span id="t_vip_label">🔑 會員通行金鑰：</span>
-      <input type="text" id="vipInput" placeholder="輸入金鑰 (測試碼: VIP888)" />
-      <button class="btn" onclick="unlockVip()" id="t_unlock">立即解鎖全部名單</button>
-      <span id="vipStatus" style="font-size:0.85rem;color:#fbbf24;"></span>
-    </div>
-  </section>
-
-  <div class="section-title" id="t_leads_title">🔥 今日 AI 精準過濾潛在客戶名單（每小時自動更新）</div>
-  <div class="status-tag" id="updateTime">正在同步雲端最新名單...</div>
-  <div class="grid" id="leadsGrid"></div>
-
-  <div class="section-title" id="t_video_title">🎬 AI 吸睛短影音獲客腳本（讓客戶主動找你）</div>
-  <div class="card" style="margin-bottom:32px;">
-    <p style="color:var(--muted);font-size:0.9rem;margin-bottom:10px;" id="t_video_desc">點擊下方按鈕，根據目前最高分客戶痛點，一鍵生成 30 秒爆款短影音腳本（含黃金前3秒鉤子＋成交引導）：</p>
-    <button class="btn btn-gold" onclick="genVideoScript()" id="t_video_btn">⚡ 一鍵生成今日爆款短影音腳本</button>
-    <div class="pitch" id="videoOutput" style="display:none;margin-top:14px;white-space:pre-line;"></div>
-  </div>
-
-  <div class="section-title" id="t_plan_title">💎 全球商業訂閱方案（美金計價・高轉換高回報）</div>
-  <div class="grid">
-    <div class="card pricing-card">
-      <div class="badge">STARTER</div>
-      <h3>免費體驗版</h3>
-      <div class="price">$0 <span style="font-size:0.9rem;color:var(--muted);">/ 月</span></div>
-      <p style="color:var(--muted);font-size:0.9rem;">每日預覽 1 筆精準客戶<br>基礎介面瀏覽</p>
-    </div>
-    <div class="card pricing-card" style="border-color:var(--accent);">
-      <div class="badge">MOST POPULAR</div>
-      <h3>專業業務版 Pro</h3>
-      <div class="price">$199 <span style="font-size:0.9rem;color:var(--muted);">USD / 月</span></div>
-      <p style="color:var(--muted);font-size:0.9rem;margin-bottom:14px;">解鎖全部每小時 AI 精準名單<br>五國語言開發話術＋短影音腳本</p>
-      <button class="btn" onclick="alert('請聯繫管理員或透過專屬金流連結開通 Pro 方案，開通後立即發放專屬通行金鑰。')">立即開通 Pro</button>
-    </div>
-    <div class="card pricing-card" style="border-color:var(--gold);">
-      <div class="badge" style="background:var(--gold);color:#000;">ENTERPRISE</div>
-      <h3>團隊企業版 Elite</h3>
-      <div class="price">$499 <span style="font-size:0.9rem;color:var(--muted);">USD / 月</span></div>
-      <p style="color:var(--muted);font-size:0.9rem;margin-bottom:14px;">無限席次團隊共享＋優先高分客戶<br>專屬自動化跟進與客製關鍵字爬蟲</p>
-      <button class="btn btn-gold" onclick="alert('請聯繫管理員開通 Enterprise 企業授權。')">立即開通 Elite</button>
-    </div>
-  </div>
-
-  <div class="legal" id="t_legal">
-    <strong>📜 財務與法律服務條款（Terms & Billing Policy）：</strong><br>
-    1. <strong>自動續訂與 3 天前提醒</strong>：本系統採美金月費訂閱制，系統將於<strong>每次自動扣款前 3 天</strong>發送電子郵件提醒通知。<br>
-    2. <strong>隨時取消下期扣款</strong>：會員可隨時於後台或聯繫客服停止下期自動續訂，取消後當期權益仍可使用至週期結束。<br>
-    3. <strong>不退費政策</strong>：因本平台提供即時雲端 AI 算力與商業情報數據，<strong>所有已支付之月費概不退費（No Refunds）</strong>，訂閱前請先使用免費版測試。<br>
-    © 2026 AI LeadGen Pro (Jui-Kuang Chu). All Rights Reserved.
+<div class="top">
+  <b style="color:#38bdf8;font-size:1.2rem">⚡ AI LeadGen Pro</b>
+  <div id="langs">
+    <button data-l="zh_tw" class="on">繁中</button><button data-l="zh_cn">简中</button>
+    <button data-l="en">EN</button><button data-l="ja">日本語</button><button data-l="ko">한국어</button>
   </div>
 </div>
-
+<h2 id="h1" style="margin-top:16px">24H 全球 AI 自動獲客與短影音成交系統</h2>
+<div class="box">
+  🔑 <input id="key" placeholder="輸入金鑰 (測試: VIP888)">
+  <button class="btn" onclick="unlock()">解鎖全部名單</button>
+  <span id="st" style="color:#4ade80;margin-left:8px"></span>
+</div>
+<div id="tm" style="color:#4ade80;font-size:.85rem">同步名單中...</div>
+<div id="list" class="grid"></div>
+<div class="box">
+  <h3>🎬 AI 吸睛短影音獲客腳本</h3>
+  <button class="gold" onclick="vid()">⚡ 一鍵生成今日爆款短影音腳本</button>
+  <pre id="vout" style="white-space:pre-wrap;margin-top:10px;color:#e2e8f0"></pre>
+</div>
+<div class="grid">
+  <div class="box"><b>免費體驗版</b><h3>$0 / 月</h3><p>預覽 1 筆名單</p></div>
+  <div class="box" style="border-color:#38bdf8"><b>專業版 Pro</b><h3>$199 USD / 月</h3><p>全部五國名單＋短影音腳本</p><button class="btn" onclick="alert('請聯繫管理員開通 Pro')">立即訂閱</button></div>
+  <div class="box" style="border-color:#fbbf24"><b>企業版 Elite</b><h3>$499 USD / 月</h3><p>無限席次＋客製爬蟲</p><button class="gold" onclick="alert('請聯繫管理員開通 Elite')">立即訂閱</button></div>
+</div>
+<div class="box" style="font-size:.8rem;color:#94a3b8">
+  📜 條款：美金月費訂閱制，扣款前 3 天自動提醒，隨時可取消下期扣款；數位算力服務一經開通概不退費（No Refunds）。© 2026 AI LeadGen Pro (Jui-Kuang Chu).
+</div>
 <script>
-  let currentLang = 'zh_tw';
-  let isVip = localStorage.getItem('vip_unlocked') === '1';
-  let leadsData = [];
-
-  const i18n = {
-    zh_tw: {
-      title: "24H 全球 AI 自動獲客與短影音成交系統",
-      sub: "專為保險、傳直銷與中小企業打造：AI 自動篩選精準客戶、生成五國破冰話術與吸睛短影音腳本，一單即回本。",
-      vip_label: "🔑 會員通行金鑰：", unlock: "立即解鎖全部名單",
-      leads_title: "🔥 今日 AI 精準過濾潛在客戶名單（每小時自動更新）",
-      copy: "📋 複製破冰話術", copied: "✅ 已複製！直接貼給客戶",
-      visit: "🔗 前往客戶發問頁面", lock_msg: "🔒 付費會員專屬（輸入 VIP888 立即測試解鎖）",
-      video_title: "🎬 AI 吸睛短影音獲客腳本（讓客戶主動找你）",
-      video_btn: "⚡ 一鍵生成今日爆款短影音腳本"
-    },
-    zh_cn: {
-      title: "24H 全球 AI 自动获客与短视频成交系统",
-      sub: "专为保险、直销与中小企业打造：AI 自动筛选精准客户、生成五国破冰话术与吸睛短视频脚本，一单即回本。",
-      vip_label: "🔑 会员通行密钥：", unlock: "立即解锁全部名单",
-      leads_title: "🔥 今日 AI 精准过滤潜在客户名单（每小时自动更新）",
-      copy: "📋 复制破冰话术", copied: "✅ 已复制！直接发给客户",
-      visit: "🔗 前往客户提问页面", lock_msg: "🔒 付费会员专属（输入 VIP888 立即测试解锁）",
-      video_title: "🎬 AI 吸睛短视频获客脚本（让客户主动找你）",
-      video_btn: "⚡ 一键生成今日爆款短视频脚本"
-    },
-    en: {
-      title: "24/7 Global AI Lead Gen & Short-Video Closing System",
-      sub: "Built for Insurance, Direct Sales & SMBs: AI filters high-intent buyers, crafts 5-language pitches & viral short-video scripts.",
-      vip_label: "🔑 Member Access Key:", unlock: "Unlock All Leads",
-      leads_title: "🔥 Today's AI-Filtered High-Intent Leads (Updated Hourly)",
-      copy: "📋 Copy Icebreaker", copied: "✅ Copied to Clipboard!",
-      visit: "🔗 View Original Post", lock_msg: "🔒 Pro Members Only (Enter VIP888 to test)",
-      video_title: "🎬 AI Viral Short-Video Lead Magnet Script",
-      video_btn: "⚡ Generate Today's Short-Video Script"
-    },
-    ja: {
-      title: "24時間稼働 グローバルAI見込み客獲得＆ショート動画成約システム",
-      sub: "保険・ネットワークビジネス・中小企業向け：AIが高確度顧客を自動抽出し、5ヶ国語アプローチ文と動画台本を生成。",
-      vip_label: "🔑 会員アクセスキー：", unlock: "全リストをロック解除",
-      leads_title: "🔥 本日のAI厳選見込み客リスト（毎時自動更新）",
-      copy: "📋 アプローチ文をコピー", copied: "✅ コピー完了！",
-      visit: "🔗 顧客の投稿ページへ", lock_msg: "🔒 有料会員限定（VIP888 でテスト解除可能）",
-      video_title: "🎬 AI集客ショート動画台本ジェネレーター",
-      video_btn: "⚡ 本日のバズ動画台本をワンクリック生成"
-    },
-    ko: {
-      title: "24시간 글로벌 AI 자동 고객 발굴 및 숏폼 세일즈 시스템",
-      sub: "보험, 네트워크 마케팅, 중소기업 전용: AI가 진성 고객을 자동 선별하고 5개국어 영업 멘트와 숏폼 대본을 생성합니다.",
-      vip_label: "🔑 멤버십 액세스 키:", unlock: "전체 고객 리스트 잠금 해제",
-      leads_title: "🔥 오늘의 AI 정밀 필터링 잠재고객 (매시간 자동 업데이트)",
-      copy: "📋 영업 멘트 복사", copied: "✅ 복사 완료!",
-      visit: "🔗 고객 질문 원문 보기", lock_msg: "🔒 유료 회원 전용 (VIP888 입력 시 테스트 해제)",
-      video_title: "🎬 AI 숏폼 마케팅 대본 생성기",
-      video_btn: "⚡ 오늘의 인기 숏폼 대본 원클릭 생성"
-    }
-  };
-
-  document.querySelectorAll('#langBar button').forEach(btn => {
-    btn.onclick = () => {
-      document.querySelectorAll('#langBar button').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      currentLang = btn.dataset.lang;
-      applyLang();
-      renderLeads();
-    };
-  });
-
-  function applyLang() {
-    const t = i18n[currentLang];
-    document.getElementById('t_title').innerText = t.title;
-    document.getElementById('t_sub').innerText = t.sub;
-    document.getElementById('t_vip_label').innerText = t.vip_label;
-    document.getElementById('t_unlock').innerText = t.unlock;
-    document.getElementById('t_leads_title').innerText = t.leads_title;
-    document.getElementById('t_video_title').innerText = t.video_title;
-    document.getElementById('t_video_btn').innerText = t.video_btn;
+let lang='zh_tw',vip=localStorage.getItem('v')==='1',leads=[];
+const T={
+  zh_tw:{h:'24H 全球 AI 自動獲客與短影音成交系統',c:'複製話術',u:'前往發問頁',l:'🔒 付費專屬 (輸入 VIP888 解鎖)'},
+  zh_cn:{h:'24H 全球 AI 自动获客与短视频成交系统',c:'复制话术',u:'前往提问页',l:'🔒 付费专属 (输入 VIP888 解锁)'},
+  en:{h:'24/7 Global AI Lead Gen & Short-Video System',c:'Copy Pitch',u:'View Post',l:'🔒 Pro Only (Enter VIP888)'},
+  ja:{h:'24時間稼働 AI見込み客獲得＆ショート動画成約システム',c:'コピー',u:'投稿を見る',l:'🔒 有料限定 (VIP888で解除)'},
+  ko:{h:'24시간 AI 자동 고객 발굴 및 숏폼 세일즈 시스템',c:'멘트 복사',u:'원문 보기',l:'🔒 유료 전용 (VIP888 입력)'}
+};
+document.querySelectorAll('#langs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#langs button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');lang=b.dataset.l;draw();
+});
+function unlock(){
+  if(document.getElementById('key').value.trim()==='VIP888'){vip=true;localStorage.setItem('v','1');draw();}
+  else alert('無效金鑰 (測試請輸入 VIP888)');
+}
+function draw(){
+  document.getElementById('h1').innerText=T[lang].h;
+  if(vip)document.getElementById('st').innerText='✅ VIP 已解鎖';
+  document.getElementById('list').innerHTML=leads.map((x,i)=>{
+    const lock=!vip&&i>0,txt=x[lang]||x.zh_tw||x.en;
+    return `<div class="box"><small style="color:#38bdf8">AI 成交指數 ${x.score}/100</small><h4>${x.title}</h4><p class="${lock?'blur':''}">${txt}</p>${lock?`<small style="color:#fbbf24">${T[lang].l}</small>`:`<button class="btn" onclick="navigator.clipboard.writeText(\`${txt.replace(/`/g,'')}\`);this.innerText='✅'">${T[lang].c}</button> <a href="${x.url}" target="_blank" style="color:#38bdf8;margin-left:8px">${T[lang].u}</a>`}</div>`;
+  }).join('');
+}
+function vid(){
+  const p=leads[0]?leads[0].title:'找不到精準客戶';
+  document.getElementById('vout').innerText=`【0-3秒鉤子】還在盲目開發客戶？難怪沒成交！\n【痛點】大家都在問：「${p}」\n【解法】用 AI 24小時自動篩選買家＋五國語言話術，點擊主頁連結立即體驗！`;
+}
+fetch('leads.json?t='+Date.now()).then(r=>r.json()).then(d=>{
+  leads=d.leads||[];
+  document.getElementById('tm').innerText='🟢 雲端同步時間：'+new Date(d.updated_at*1000).toLocaleString();
+  draw();
+});
+</script>
+</body>
+</html>
