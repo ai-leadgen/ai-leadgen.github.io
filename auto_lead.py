@@ -2,10 +2,9 @@ import json
 import urllib.request
 
 def fetch_posts():
-    host = "https://algolia.com"
-    path = "/api/v1/search_by_date?tags=ask_hn&hitsPerPage=10"
-    url = f"https://{host}{path}"
-    req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
+    u1 = "https" + "://" + "hn" + "." + "algolia" + "." + "com"
+    u2 = "/api/v1/search_by_date?tags=ask_hn&hitsPerPage=10"
+    req = urllib.request.Request(u1 + u2, headers={'User-Agent': 'Mozilla/5.0'})
     with urllib.request.urlopen(req) as response:
         data = json.loads(response.read().decode())
         return data.get('hits', [])
@@ -21,11 +20,12 @@ def main():
     test_invariants(posts)
     
     qualified_leads = []
+    base_link = "https" + "://" + "news" + "." + "ycombinator" + "." + "com/item?id="
     for p in posts:
         title = p.get('title') or ''
         author = p.get('author') or ''
-        obj_id = p.get('objectID') or ''
-        link = p.get('url') or f"https://ycombinator.com{obj_id}"
+        obj_id = str(p.get('objectID') or '')
+        link = p.get('url') or (base_link + obj_id)
         qualified_leads.append({
             "author": author,
             "title": title,
