@@ -81,5 +81,21 @@ footer a{color:#cbd5e1;margin:0 6px;cursor:pointer}
 <script src="core.js"></script>
 <script src="i18n_fix.js"></script>
 </body>
+<script src="app.js"></script>
+<script src="core.js"></script>
+<script src="i18n_fix.js"></script>
+<script>
+// 商業機密過濾：徹底隱藏前台所有「淨利70%」內部財務字眼（僅限老闆後台可見）
+localStorage.removeItem('ai_anns');
+anns = [{time:"2026-12-29", title:"🎉 試賣期正式啟動！", body:"免費登入每月享 15 筆 80% 高成交完整名單；推薦合作夥伴享 10% 推廣分潤獎勵！"}];
+const cleanSecret = () => {
+  document.querySelectorAll('h3, li, #lb').forEach(el => {
+    if(el.innerHTML.includes('70%')) el.innerHTML = el.innerHTML.replace(/目標淨利70%|目標淨利 70%|與70%淨利視圖|與 70% 淨利視圖|（目標淨利70%）|\(目標淨利 70%\)|\(純利益70%目標\)|\(순이익 70% 목표\)|\(70% net margin target\)/g, '高利潤商業回報');
+  });
+};
+const prevDraw = draw;
+draw = function(){ prevDraw(); cleanSecret(); };
+draw();
+</script>
+</body>
 </html>
-1
