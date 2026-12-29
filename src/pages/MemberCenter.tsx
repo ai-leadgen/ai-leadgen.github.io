@@ -306,9 +306,9 @@ export default function MemberCenter() {
                   <p className="text-xs text-[#8C8277] flex items-center gap-1">
                     <Clock className="w-3.5 h-3.5" />
                     <span>重置：{usage.monthlyReset}</span>
-                  </p>
-                </div>
-              </div>
+                  309 |   </p>
+310 | </div>
+311 | </div>   <-- 【把這一行（第 311 行）刪掉】
 
               {/* 語音加購與規則 */}
               <div className="bg-[#12100E] border border-[#2A241E] rounded-xl p-4 space-y-3">
