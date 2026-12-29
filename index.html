@@ -92,7 +92,6 @@ const cleanSecret = () => {
 const prevDraw = draw;
 draw = function(){ prevDraw(); cleanSecret(); };
 draw();
-
 // 2. 密碼完全保密（絕不公開提示預設密碼）
 openAdmin = function(){
   const p = prompt('請輸入管理員密碼：');
@@ -104,7 +103,10 @@ openAdmin = function(){
 </script>
 </body>
 </html>
-
+};
+</script>
+</body>
+</html>
     <script src="app.js"></script>
 <script src="core.js"></script>
 <script src="i18n_fix.js"></script>
