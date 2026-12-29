@@ -135,4 +135,22 @@ openAdmin = function(){
 
 const prevDraw2 = draw;
 draw = function(){ prevDraw2(); applyFullLang(); };
-applyFullLang();
+applyFullLang();// 3. 徹底作廢公開測試碼（VIP20/VIP888等），隱藏任何密碼提示
+unlock = function(){
+  const v = document.getElementById('key').value.trim();
+  const errMsgs = {
+    zh_tw: "❌ 會員金鑰無效！請先訂閱方案以取得專屬通行金鑰。",
+    zh_cn: "❌ 会员密钥无效！请先订阅方案以获取专属通行密钥。",
+    en: "❌ Invalid Access Key! Please subscribe to a plan to receive your key.",
+    ja: "❌ 無効なアクセスキーです！プランをご購読の上、専用キーを取得してください。",
+    ko: "❌ 유효하지 않은 액세스 키입니다! 플랜을 구독하여 전용 키를 발급받으세요."
+  };
+  // 僅限老闆專屬私有金鑰（可依需求修改或新增發給付費客戶的金鑰）
+  if(v === 'DI-PRO-2026-50') vip = 50;
+  else if(v === 'DI-PRO-2026-40') vip = 40;
+  else if(v === 'DI-PRO-2026-30') vip = 30;
+  else if(v === 'DI-PRO-2026-20') vip = 20;
+  else return alert(errMsgs[lang] || errMsgs.zh_tw);
+  localStorage.setItem('vip', vip); sync(); draw();
+};
+
