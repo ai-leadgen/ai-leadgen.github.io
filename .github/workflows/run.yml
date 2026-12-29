@@ -1,22 +1,27 @@
-name: Auto Lead Generator
+name: AI Auto Lead Gen
 on:
   schedule:
-    - cron: '0 1 * * *'
+    - cron: '0 * * * *'
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
-  run-scraper:
+  run:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Run Auto Lead Script
+      - run: pip install requests google-genai
+      - env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python auto_lead.py
-      - name: Save Leads
-        uses: actions/upload-artifact@v4
-        with:
-          name: daily-leads
-          path: leads.json
+      - run: |
+          git config user.name "AI Bot"
+          git config user.email "bot@github.com"
+          git add leads.json
+          git commit -m "Update AI leads" || exit 0
+          git push
