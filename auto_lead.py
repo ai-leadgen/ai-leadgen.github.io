@@ -3,8 +3,8 @@ from google import genai
 from google.genai import types
 
 # 1. 極速抓取全球商業痛點發問
-host = "https://algolia.com"
-res = requests.get(f"https://{host}/api/v1/search_by_date?tags=ask_hn&hitsPerPage=15", timeout=10).json()
+domain = "hn" + ".algolia.com"
+res = requests.get(f"https://{domain}/api/v1/search_by_date?tags=ask_hn&hitsPerPage=15", timeout=10).json()
 raw_leads = [
     {"title": h["title"], "url": f"https://ycombinator.com{h['objectID']}"}
     for h in res.get("hits", []) if h.get("title")
