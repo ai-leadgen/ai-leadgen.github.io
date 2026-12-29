@@ -1,12 +1,86 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-Hant">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>AI-LEADGEN 會員與管理系統</title>
-  </head>
-  <body class="bg-[#141210] text-[#F3EFEA]">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="logo.png">
+<title>AI獲客神隊友 | AI.LeadGen</title>
+<style>
+body{background:#0f172a;color:#f8fafc;font-family:sans-serif;max-width:1100px;margin:auto;padding:12px;line-height:1.45}
+.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;border-bottom:1px solid #334155;padding-bottom:8px}
+.brand{display:flex;align-items:center;gap:8px}.brand img{width:36px;height:36px;border-radius:8px;background:#fff;padding:2px}
+button,a.btn{background:#1e293b;color:#fff;border:1px solid #475569;padding:6px 10px;border-radius:6px;cursor:pointer;text-decoration:none;display:inline-block;font-size:.82rem}
+button.on,.btn{background:#38bdf8;color:#0f172a;font-weight:bold;border:none}.gold{background:#fbbf24;color:#0f172a;font-weight:bold;border:none}
+.box{background:#1e293b;padding:14px;border-radius:10px;margin:10px 0;border:1px solid #334155}
+input,select,textarea{padding:7px;border-radius:6px;border:1px solid #475569;background:#0f172a;color:#fff;margin:3px 0;width:100%}.sm{width:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(285px,1fr));gap:10px}
+.tag{font-size:.7rem;background:#0284c7;color:#fff;padding:2px 6px;border-radius:99px}.rate{background:#16a34a;color:#fff;font-size:.72rem;padding:2px 6px;border-radius:5px}
+.unit{background:#7c3aed;color:#fff;font-size:.72rem;padding:2px 6px;border-radius:5px;margin-left:4px}.old{text-decoration:line-through;color:#94a3b8;font-size:.88rem;margin-right:4px}
+ul.pk{margin:6px 0 10px 15px;font-size:.8rem;color:#cbd5e1}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:99;padding:12px;overflow:auto}
+.modal-in{background:#1e293b;max-width:700px;margin:20px auto;padding:16px;border-radius:10px;border:1px solid #38bdf8}
+footer{border-top:1px solid #334155;margin-top:20px;padding-top:12px;text-align:center;font-size:.82rem;color:#94a3b8}
+footer a{color:#cbd5e1;margin:0 6px;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="brand"><img src="logo.png"><b style="color:#38bdf8">AI獲客神隊友 AI.LeadGen</b> <span class="tag">🔥試賣期</span></div>
+  <div style="display:flex;flex-wrap:wrap;gap:4px">
+    <span id="langs"><button data-l="zh_tw" class="on">繁中</button><button data-l="zh_cn">简中</button><button data-l="en">EN</button><button data-l="ja">日本語</button><button data-l="ko">한국어</button></span>
+    <button onclick="openAnn()">📢公告</button><button onclick="openM('cModal')">✉️聯繫</button>
+    <button class="gold" onclick="openM('aModal')" id="authBtn">👤登入/註冊</button><button onclick="openAdmin()">⚙️後台</button>
+  </div>
+</div>
+<h2 id="h1" style="margin-top:10px">24H 全球 AI 自動獲客與短影音成交系統</h2>
+<p style="color:#94a3b8;font-size:.85rem">🚀 試賣期原價劃掉特惠！不登入看局部線索；登入並同意廣告，每日解鎖1筆80%完整名單（<b>每月限15筆</b>）＋1部短影音試用。</p>
+<div class="box">
+  🔑 <input id="key" class="sm" placeholder="金鑰 (測試: VIP888)"> <button class="btn" onclick="unlock()">解鎖</button>
+  <button class="gold" onclick="installApp()">📲 安裝App</button> <button onclick="cpCode()">📋 複製推廣碼</button>
+  <span id="st" style="color:#4ade80;margin-left:6px"></span>
+</div>
+<div id="tm" style="color:#4ade80;font-size:.82rem">同步名單中...</div>
+<div id="list" class="grid"></div>
+<div class="box">
+  <h3>🎬 AI 短影音獲客腳本 <span class="tag" id="vq">免費試用：1 部（$199.9以上享20~50部/月）</span></h3>
+  <button class="gold" onclick="vid()">⚡ 生成腳本</button> <button onclick="cpVid()">📋 一鍵複製腳本</button>
+  <pre id="vout" style="white-space:pre-wrap;margin-top:8px;color:#e2e8f0"></pre>
+</div>
+<div class="box" style="border-color:#fbbf24">
+  <h3>🤝 成交分潤回報＆社交獲利分享（10%分潤計入成本・目標淨利70%）</h3>
+  <input id="dAmt" class="sm" type="number" placeholder="成交金額(USD)"> <input id="dNote" class="sm" placeholder="行業/備註">
+  <button class="btn" onclick="logDeal()">登記成交</button>
+  <div id="dMsg" style="font-size:.82rem;color:#4ade80;margin:4px 0"></div>
+  <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:5px">
+    <button onclick="shr('line')">💬LINE</button><button onclick="shr('fb')">📘FB</button><button onclick="shr('x')">🐦X</button><button onclick="shr('wa')">📱WhatsApp</button>
+    <button class="gold" onclick="shr('copy')">📋 一鍵複製獲利文案</button>
+  </div>
+</div>
+<h3 id="planSec" style="margin:16px 0 6px;color:#fbbf24">💎 試賣期 6 大美金商業方案（原價劃掉・名額越多每人成本越低）</h3>
+<div class="grid" id="plans"></div>
+<footer>
+  <div id="ftLinks"><a onclick="legal('tos')">服務條款</a> | <a onclick="legal('privacy')">隱私權政策</a> | <a onclick="legal('refund')">退款政策</a> | <a href="#planSec">會員方案</a></div>
+  <div style="margin-top:6px">© 2026 AI獲客神隊友 AI.LeadGen (Jui-Kuang Chu).</div>
+</footer>
+  <h3>👤 會員登入/註冊（每月限15筆免費完整名單）</h3>
+  <input id="uName" placeholder="姓名/暱稱"><input id="uEmail" placeholder="信箱(含扣款3天前通知)">
+  <label style="font-size:.82rem;display:block;margin:8px 0"><input type="checkbox" id="adOk" class="sm" checked> 同意接收行銷廣告與10%分潤條款，接受不退費與續訂前3天提醒。</label>
+  <button class="btn" onclick="saveUser()">確認登入</button> <button onclick="closeM('aModal')">關閉</button>
+</div></div>
+<div class="modal" id="annModal"><div class="modal-in"><h3>📢 Announcements</h3><div id="annList"></div><button class="btn" onclick="closeM('annModal')">OK</button></div></div>
+<div class="modal" id="cModal"><div class="modal-in" style="max-width:460px">
+  <h3>✉️ Contact Us</h3><select id="cCat"><option>方案諮詢</option><option>10%分潤合作</option><option>取消下期續訂</option></select>
+  <input id="cEm" placeholder="聯絡信箱"><input id="cSub" placeholder="主旨"><textarea id="cMsg" rows="3" placeholder="內容"></textarea>
+  <button class="btn" onclick="sendMsg()">Submit</button> <button onclick="closeM('cModal')">Close</button>
+</div></div>
+<div class="modal" id="lModal"><div class="modal-in"><h3 id="lt" style="color:#38bdf8"></h3><div id="lb" style="white-space:pre-line;margin:10px 0;font-size:.88rem"></div><button class="btn" onclick="closeM('lModal')">OK</button></div></div>
+<div class="modal" id="adminModal"><div class="modal-in">
+  <h3>⚙️ Admin 財務(70%淨利)・10%分潤・會員・法務後台</h3>
+    <div id="ab"></div><button onclick="closeM('adminModal')" style="margin-top:8px">關閉</button>
+</div></div>
+<script src="app.js"></script>
+<script src="core.js"></script>
+<script src="i18n_fix.js"></script>
+<script src="full_i18n.js"></script>
+<script src="admin_pro.js"></script>
+</body>
 </html>
