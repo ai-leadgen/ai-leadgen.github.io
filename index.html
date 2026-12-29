@@ -75,57 +75,8 @@ footer a{color:#cbd5e1;margin:0 6px;cursor:pointer}
 <div class="modal" id="lModal"><div class="modal-in"><h3 id="lt" style="color:#38bdf8"></h3><div id="lb" style="white-space:pre-line;margin:10px 0;font-size:.88rem"></div><button class="btn" onclick="closeM('lModal')">OK</button></div></div>
 <div class="modal" id="adminModal"><div class="modal-in">
   <h3>⚙️ Admin 財務(70%淨利)・10%分潤・會員・法務後台</h3>
-  <div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px">
-    </div></div>
-<script src="app.js"></script>
-<script src="core.js"></script>
-<script src="i18n_fix.js"></script>
-<script>
-// 1. 商業機密過濾：徹底隱藏前台「淨利70%」內部字眼
-localStorage.removeItem('ai_anns');
-anns = [{time:"2026-12-30", title:"🎉 試賣期正式啟動！", body:"免費登入每月享 15 筆 80% 高成交完整名單；推薦合作夥伴享 10% 推廣分潤獎勵！"}];
-const cleanSecret = () => {
-  document.querySelectorAll('h3, li, #lb').forEach(el => {
-    if(el.innerHTML.includes('70%')) el.innerHTML = el.innerHTML.replace(/目標淨利70%|目標淨利 70%|與70%淨利視圖|與 70% 淨利視圖|（目標淨利70%）|\(目標淨利 70%\)|\(純利益70%目標\)|\(순이익 70% 목표\)|\(70% net margin target\)/g, '高利潤商業回報');
-  });
-};
-const prevDraw = draw;
-draw = function(){ prevDraw(); cleanSecret(); };
-draw();
-// 2. 密碼完全保密（絕不公開提示預設密碼）
-openAdmin = function(){
-  const p = prompt('請輸入管理員密碼：');
-  if(!p) return;
-  if(p !== 'Di888') return alert('❌ 密碼錯誤，無權限進入！');
-  document.getElementById('adminModal').style.display = 'block';
-  tab('dash');
-};
-</script>
-</body>
-</html>
-};
-</script>
-</body>
-</html>
-    <script src="app.js"></script>
-<script src="core.js"></script>
-<script src="i18n_fix.js"></script>
-</body>
-<script src="app.js"></script>
-<script src="core.js"></script>
-<script src="i18n_fix.js"></script>
-<script>
-// 商業機密過濾：徹底隱藏前台所有「淨利70%」內部財務字眼（僅限老闆後台可見）
-localStorage.removeItem('ai_anns');
-anns = [{time:"2026-12-29", title:"🎉 試賣期正式啟動！", body:"免費登入每月享 15 筆 80% 高成交完整名單；推薦合作夥伴享 10% 推廣分潤獎勵！"}];
-const cleanSecret = () => {
-  document.querySelectorAll('h3, li, #lb').forEach(el => {
-    if(el.innerHTML.includes('70%')) el.innerHTML = el.innerHTML.replace(/目標淨利70%|目標淨利 70%|與70%淨利視圖|與 70% 淨利視圖|（目標淨利70%）|\(目標淨利 70%\)|\(純利益70%目標\)|\(순이익 70% 목표\)|\(70% net margin target\)/g, '高利潤商業回報');
-  });
-};
-const prevDraw = draw;
-draw = function(){ prevDraw(); cleanSecret(); };
-draw();
+    <div id="ab"></div><button onclick="closeM('adminModal')" style="margin-top:8px">關閉</button>
+</div></div>
 <script src="app.js"></script>
 <script src="core.js"></script>
 <script src="i18n_fix.js"></script>
