@@ -266,6 +266,12 @@ export default function MemberCenter() {
               </div>
 
               {/* 額度進度條 */}
+          
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="bg-[#12100E] border border-[#2A241E] rounded-xl p-4 space-y-2">
                   <div className="flex justify-between text-sm">
+)}
+
+
+);
+                    }
