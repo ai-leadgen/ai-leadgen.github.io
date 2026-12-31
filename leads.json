@@ -1,5 +1,18 @@
 {
-  "updated_at": "2026/12/31 22:37:12 UTC",
+  "updated_at": "2026/12/31 23:32:24 UTC",
   "total_channels": 1000000,
-  "leads": []
+  "leads": [
+    {
+      "id": "CH-848685-7361",
+      "region": "佛州",
+      "industry": "高爾夫球俱樂部",
+      "source": "百萬通道 #848,685｜instagram.com",
+      "pain_title": "【佛州・高爾夫球俱樂部】Discover The Tropika Bukit Jalil – Where Luxury Meets Lifestyle Looking for the perfect blend of luxury, comfort, and convenience? The Tropika Bukit Jalil is your ideal home! Offering 68 exclusive facilities, this stunning development is designed to elevate your",
+      "step1_icebreaker": "看到你在問「Discover The Tro...」，這塊最容易多花冤枉錢，我有整理一份《高爾夫球俱樂部避坑檢核表》，需要私訊傳你參考嗎？",
+      "step2_guide": "客戶回覆後，先詢問他目前的預算區間與最在意的 1 個痛點，切忌直接丟價目表。",
+      "step3_close": "針對他剛說的痛點，傳送 1 個同地區成功案例對比圖，並提供「限時免費一對一評估名額」完成收單。",
+      "score": 90,
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBheEZ4TTN3ZG9QcUVKWV9LSHoxaDhiSzBSdE9RUm53ZjZYWGNGV0Z0OGdVM3Q5MllOcS1Mcm1SNzZzVGxuY0tfc0Z3NXR4LTZEMXNJZ3hn?oc=5"
+    }
+  ]
 }
