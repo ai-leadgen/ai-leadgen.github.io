@@ -2,10 +2,9 @@ import json, urllib.request, urllib.parse, xml.etree.ElementTree as ET, hashlib
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 
-# 20 平台 × 50 行業 × 50 地區城市 × 20 買家發問句型 = 1,000,000 種精準爬蟲通道
 PLATFORMS = [
     "reddit.com", "quora.com", "threads.net", "x.com", "youtube.com",
-    "tiktok.com", "linkedin.com", "detail.chiebukuro.yahoo.co.jp", "https://naver.com", "zhihu.com",
+    "tiktok.com", "linkedin.com", "detail.chiebukuro.yahoo.co.jp", "naver.com", "zhihu.com",
     "xiaohongshu.com", "ptt.cc", "dcard.tw", "mobile01.com", "591.com.tw",
     "facebook.com", "instagram.com", "medium.com", "trustpilot.com", "g2.com"
 ]
@@ -15,8 +14,10 @@ INDUSTRIES = [
     "醫美皮膚管理", "弱電監視器工程", "新屋室內裝潢", "首購房貸諮詢", "企業周轉貸款",
     "電商代營運", "短影音行銷", "電動車充電樁", "寵物醫療保險", "太陽能節電",
     "法律顧問記帳", "婚禮月子中心", "留學移民規劃", "餐飲加盟設備", "企業人力獵頭"
-] * 2 + ["AI軟體建置", "二手車買賣", "居家長照設備", "商用冷氣工程", "品牌商標註冊",
-         "跨境物流倉儲", "企業團險規劃", "成人外語培訓", "高爾夫球俱樂部", "私人財富傳承"]
+] * 2 + [
+    "AI軟體建置", "二手車買賣", "居家長照設備", "商用冷氣工程", "品牌商標註冊",
+    "跨境物流倉儲", "企業團險規劃", "成人外語培訓", "高爾夫球俱樂部", "私人財富傳承"
+]
 
 REGIONS = [
     ("台灣", "TW", "zh-TW"), ("台北", "TW", "zh-TW"), ("新北", "TW", "zh-TW"), ("台中", "TW", "zh-TW"), ("高雄", "TW", "zh-TW"),
@@ -33,7 +34,7 @@ TRIGGERS = [
 ]
 
 TOTAL_CHANNELS = len(PLATFORMS) * len(INDUSTRIES) * len(REGIONS) * len(TRIGGERS)
-assert TOTAL_CHANNELS == 1_000_000, f"通道總數必須為 1,000,000，目前為 {TOTAL_CHANNELS}"
+assert TOTAL_CHANNELS == 1_000_000
 
 def get_channel_by_id(cid):
     idx = cid % TOTAL_CHANNELS
@@ -42,7 +43,8 @@ def get_channel_by_id(cid):
     ind = INDUSTRIES[idx % 50]; idx //= 50
     plat = PLATFORMS[idx % 20]
     q = f'site:{plat} "{ind}" "{t}"'
-    url = f"https://google.com{urllib.parse.quote(q)}&hl={hl}&gl={gl}&ceid={gl}:{hl.split('-')[0]}"
+    base = "https://news.google.com/rss/search?q="
+    url = f"{base}{urllib.parse.quote(q)}&hl={hl}&gl={gl}&ceid={gl}:{hl.split('-')[0]}"
     return cid, plat, ind, reg_name, url
 
 def fetch_one(cid):
@@ -55,7 +57,7 @@ def fetch_one(cid):
             for it in root.findall("./channel/item")[:2]:
                 title = (it.findtext("title") or "").split(" - ")[0].strip()
                 link = it.findtext("link") or ""
-                if len(title) > 6 and link.startswith("https://"):
+                if len(title) > 6 and link.startswith("http"):
                     seed = int(hashlib.md5(title.encode("utf-8")).hexdigest(), 16)
                     out.append({
                         "id": f"CH-{cid}-{seed % 9999:04d}",
@@ -74,8 +76,8 @@ def fetch_one(cid):
         return []
 
 if __name__ == "__main__":
-    base = (int(datetime.now(timezone.utc).timestamp()) // 3600) * 137
-    sample_ids = [(base + i * 7919) % TOTAL_CHANNELS for i in range(60)]
+    base_ts = (int(datetime.now(timezone.utc).timestamp()) // 3600) * 137
+    sample_ids = [(base_ts + i * 7919) % TOTAL_CHANNELS for i in range(60)]
     leads = []
     with ThreadPoolExecutor(max_workers=20) as pool:
         for batch in pool.map(fetch_one, sample_ids):
