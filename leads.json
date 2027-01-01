@@ -1,18 +1,5 @@
 {
-  "updated_at": "2027/01/01 11:40:29 UTC",
+  "updated_at": "2027/01/01 12:48:03 UTC",
   "total_channels": 1000000,
-  "leads": [
-    {
-      "id": "CH-581083-6436",
-      "region": "高雄",
-      "industry": "短影音行銷",
-      "source": "百萬通道 #581,083｜ptt.cc",
-      "pain_title": "【高雄・短影音行銷】[問題] 台中近視雷射診所跟醫師選擇- 看板 Laser_eye",
-      "step1_icebreaker": "看到你在問「[問題] 台中近視雷射診所跟醫師...」，這塊最容易多花冤枉錢，我有整理一份《短影音行銷避坑檢核表》，需要私訊傳你參考嗎？",
-      "step2_guide": "客戶回覆後，先詢問他目前的預算區間與最在意的 1 個痛點，切忌直接丟價目表。",
-      "step3_close": "針對他剛說的痛點，傳送 1 個同地區成功案例對比圖，並提供「限時免費一對一評估名額」完成收單。",
-      "score": 95,
-      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9IQ2FqWFFuYlhWRFhxRm1uX0RSbmRaU0o1QWFvUWUtWlMtNjdXNmotdVdIRzRjcENXX3h4OWdYSjJZNi0wQTFvRGhMTGNselZfd3VBV0ZGRjNfWGpNWTlMVjd1Tmw0LWs?oc=5"
-    }
-  ]
+  "leads": []
 }
