@@ -1,5 +1,30 @@
 {
-  "updated_at": "2027/01/01 12:48:03 UTC",
+  "updated_at": "2027/01/01 13:54:23 UTC",
   "total_channels": 1000000,
-  "leads": []
+  "leads": [
+    {
+      "id": "CH-811008-2231",
+      "region": "台灣",
+      "industry": "短影音行銷",
+      "source": "百萬通道 #811,008｜instagram.com",
+      "pain_title": "【台灣・短影音行銷】📣 想做好行銷，不一定要自己養團隊！ 企劃、拍片、設計、社群、廣告，每一項都要找人，花錢又費時？ 🎬 橋星廣告，幫你一次搞定！ ✅ 行銷企劃 ✅ 影片拍攝 ✅ 視覺設計 ✅ 社群經營 ✅ 廣告投放 不必自己招募、不用對接多家廠商，讓專業團隊幫你整合行銷資源！ 📩 立即",
+      "step1_icebreaker": "看到你在問「📣 想做好行銷，不一定要自己養團...」，這塊最容易多花冤枉錢，我有整理一份《短影音行銷避坑檢核表》，需要私訊傳你參考嗎？",
+      "step2_guide": "客戶回覆後，先詢問他目前的預算區間與最在意的 1 個痛點，切忌直接丟價目表。",
+      "step3_close": "針對他剛說的痛點，傳送 1 個同地區成功案例對比圖，並提供「限時免費一對一評估名額」完成收單。",
+      "score": 90,
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1CdC1zcGJVTjJqWHduS3R1WW1CWmVVZ3RUdkZvZlJWT3pwbVFCSHBLYk1CdWVWSVpVS1g0djktN0lBeDU2S0IzLTNZa3YtNmJBLVZlWVF3?oc=5"
+    },
+    {
+      "id": "CH-811008-0020",
+      "region": "台灣",
+      "industry": "短影音行銷",
+      "source": "百萬通道 #811,008｜instagram.com",
+      "pain_title": "【台灣・短影音行銷】找短影音團隊，千萬別只比誰報價最低！ 因為「把影片剪出來」跟「幫品牌做出影響力」，完全是兩回事 👀 我們合作前就會把整套流程攤開給你看——從主題發想、腳本、拍攝後製，到你容易忽略的版面門面、自介與置頂配置，一次幫你理順。加上定期追蹤與每月底的數據",
+      "step1_icebreaker": "看到你在問「找短影音團隊，千萬別只比誰報價最...」，這塊最容易多花冤枉錢，我有整理一份《短影音行銷避坑檢核表》，需要私訊傳你參考嗎？",
+      "step2_guide": "客戶回覆後，先詢問他目前的預算區間與最在意的 1 個痛點，切忌直接丟價目表。",
+      "step3_close": "針對他剛說的痛點，傳送 1 個同地區成功案例對比圖，並提供「限時免費一對一評估名額」完成收單。",
+      "score": 96,
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5ISmlGM3BXaG1vRm5EMlVRc05BV3YtaWppTjUzWE1CTElkYjltRHhIbDlEUGJyYVREQ1Q2aDdOLWJoaVYwTFZNTjdHNm0wWkZicVlpNU5fYWNEalU1c3c?oc=5"
+    }
+  ]
 }
