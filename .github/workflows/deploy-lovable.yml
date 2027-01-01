@@ -30,11 +30,17 @@ jobs:
           cp -f backend/leads.json frontend/public/leads.json || true
           cd frontend
           npm install
-          npm run build -- --base=./
+          npm run build
+          mkdir -p ../deploy_out
+          if [ -d "dist" ]; then cp -r dist/* ../deploy_out/;
+          elif [ -d "build" ]; then cp -r build/* ../deploy_out/;
+          elif [ -d "out" ]; then cp -r out/* ../deploy_out/;
+          else cp -r public/* ../deploy_out/; fi
+          cp -f ../backend/leads.json ../deploy_out/leads.json || true
       - name: Upload Pages Artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: frontend/dist
+          path: deploy_out
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
