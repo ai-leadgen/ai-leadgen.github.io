@@ -1,0 +1,40 @@
+name: Sync & Deploy Lovable Frontend
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '30 */6 * * *'
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Lovable Repo
+        uses: actions/checkout@v4
+        with:
+          repository: ai-leadgen/multilingual-lead-lighthouse
+          path: frontend
+      - name: Checkout Current Leads Data
+        uses: actions/checkout@v4
+        with:
+          path: backend
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Build Frontend with Live Leads
+        run: |
+          mkdir -p frontend/public
+          cp -f backend/leads.json frontend/public/leads.json || true
+          cd frontend
+          npm install
+          npm run build -- --base=./
+      - name: Upload Pages Artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: frontend/dist
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
