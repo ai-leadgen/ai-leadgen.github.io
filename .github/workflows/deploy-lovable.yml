@@ -14,7 +14,7 @@ jobs:
       - name: Checkout Lovable Repo
         uses: actions/checkout@v4
         with:
-          repository: ai-leadgen/multilingual-lead-lighthouse
+          repository: ai-leadgen/AI.LEADGEN
           path: frontend
       - name: Checkout Current Leads Data
         uses: actions/checkout@v4
