@@ -1,5 +1,30 @@
 {
-  "updated_at": "2027/01/02 19:36:06 UTC",
+  "updated_at": "2027/01/02 20:30:15 UTC",
   "total_channels": 1000000,
-  "leads": []
+  "leads": [
+    {
+      "id": "CH-831093-2203",
+      "region": "高雄",
+      "industry": "短影音行銷",
+      "source": "百萬通道 #831,093｜instagram.com",
+      "pain_title": "【高雄・短影音行銷】#organizedbylestaribaliwedding #lestaribaliwedding #lestaribalitourandweddi #lestariwedding #balilestaritourandwedding #baliweddingplanner #baliweddingplanners #baliweddingorganizer #baliwedding #baliweddings #baliweddingphotography #baliwed",
+      "step1_icebreaker": "看到你在問「#organizedbylest...」，這塊最容易多花冤枉錢，我有整理一份《短影音行銷避坑檢核表》，需要私訊傳你參考嗎？",
+      "step2_guide": "客戶回覆後，先詢問他目前的預算區間與最在意的 1 個痛點，切忌直接丟價目表。",
+      "step3_close": "針對他剛說的痛點，傳送 1 個同地區成功案例對比圖，並提供「限時免費一對一評估名額」完成收單。",
+      "score": 92,
+      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1jWDh5bTROZWxkQmVFOHJMTlU3b1lzZkZnamdjb2ZrelhPSXhPSndELTZ2V0Y2a2hGZzZnbFNyOXJ3RFJtWTVMbm9Oc3JfOVUweFE?oc=5"
+    },
+    {
+      "id": "CH-831093-6456",
+      "region": "高雄",
+      "industry": "短影音行銷",
+      "source": "百萬通道 #831,093｜instagram.com",
+      "pain_title": "【高雄・短影音行銷】Lestari Bali Wedding Organizer (@lestaribali_wedding)",
+      "step1_icebreaker": "看到你在問「Lestari Bali Wed...」，這塊最容易多花冤枉錢，我有整理一份《短影音行銷避坑檢核表》，需要私訊傳你參考嗎？",
+      "step2_guide": "客戶回覆後，先詢問他目前的預算區間與最在意的 1 個痛點，切忌直接丟價目表。",
+      "step3_close": "針對他剛說的痛點，傳送 1 個同地區成功案例對比圖，並提供「限時免費一對一評估名額」完成收單。",
+      "score": 88,
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE54UGdXaUM0TlJadG94QWFWMWVvZUR1UlQzRFdHN3VXdnNLUi1nb29nUVZqcnNOT3JXMW15MGVwOUhMU3Z0RmF1RnMwRzJDMVVQV2E1QTJZUXBoZw?oc=5"
+    }
+  ]
 }
