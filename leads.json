@@ -1,5 +1,30 @@
 {
-  "updated_at": "2027/01/02 03:43:20 UTC",
+  "updated_at": "2027/01/02 04:44:54 UTC",
   "total_channels": 1000000,
-  "leads": []
+  "leads": [
+    {
+      "id": "CH-813063-5932",
+      "region": "台中",
+      "industry": "寵物醫療保險",
+      "source": "百萬通道 #813,063｜instagram.com",
+      "pain_title": "【台中・寵物醫療保險】老鼠: 來簽和平協議吧",
+      "step1_icebreaker": "看到你在問「老鼠: 來簽和平協議吧...」，這塊最容易多花冤枉錢，我有整理一份《寵物醫療保險避坑檢核表》，需要私訊傳你參考嗎？",
+      "step2_guide": "客戶回覆後，先詢問他目前的預算區間與最在意的 1 個痛點，切忌直接丟價目表。",
+      "step3_close": "針對他剛說的痛點，傳送 1 個同地區成功案例對比圖，並提供「限時免費一對一評估名額」完成收單。",
+      "score": 98,
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBsVjFLc3c0VkRjOXpzWFJkTDMxSExjV1VxSmRGS21XbzgxRmxBLWxza2hzeWp5aDNoTkwzY0wtU0s4dGllTU54RUY1X1VYVENZRDN3MEVR?oc=5"
+    },
+    {
+      "id": "CH-813063-2476",
+      "region": "台中",
+      "industry": "寵物醫療保險",
+      "source": "百萬通道 #813,063｜instagram.com",
+      "pain_title": "【台中・寵物醫療保險】寵物食品工廠登記",
+      "step1_icebreaker": "看到你在問「寵物食品工廠登記...」，這塊最容易多花冤枉錢，我有整理一份《寵物醫療保險避坑檢核表》，需要私訊傳你參考嗎？",
+      "step2_guide": "客戶回覆後，先詢問他目前的預算區間與最在意的 1 個痛點，切忌直接丟價目表。",
+      "step3_close": "針對他剛說的痛點，傳送 1 個同地區成功案例對比圖，並提供「限時免費一對一評估名額」完成收單。",
+      "score": 95,
+      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQdkl4bjZxU2xIZkQ4NzFmdzBnbi1MWnNBN3I2TDhvZ2JuSWxtY25GYjhfV1V0c0ctUjl2XzVJY3BKeHZaemthbVlzYy1tOTdCcV80TUE0b1BXWmk3MmlpTGxXbHpPc1gtOHladDRwSjZrUEREUjVtemRiMXBIbnI1SDRHZXNaTUVudldSQ2hoNjdJcXRiSGltUVJXSkZfSzVNOUNSSlV1dkdaRXM?oc=5"
+    }
+  ]
 }
