@@ -1,18 +1,5 @@
 {
-  "updated_at": "2027/01/02 07:50:23 UTC",
+  "updated_at": "2027/01/02 08:40:39 UTC",
   "total_channels": 1000000,
-  "leads": [
-    {
-      "id": "CH-805555-3613",
-      "region": "新北",
-      "industry": "醫美皮膚管理",
-      "source": "百萬通道 #805,555｜instagram.com",
-      "pain_title": "【新北・醫美皮膚管理】📍春日部-蠟筆小新 這次到東京玩 安排了一天的行程來找蠟筆小新 從東京到春日部大約1小時車程 不算太遠 可以繞過來逛逛 喜歡蠟筆小新的可以安排個一天來玩 看別的網友還有分享風間家 還有幼稚園 這次我們沒有去找到 大家如果有來 可以再去找看看唷 只是夏天真",
-      "step1_icebreaker": "看到你在問「📍春日部-蠟筆小新 這次到東京玩...」，這塊最容易多花冤枉錢，我有整理一份《醫美皮膚管理避坑檢核表》，需要私訊傳你參考嗎？",
-      "step2_guide": "客戶回覆後，先詢問他目前的預算區間與最在意的 1 個痛點，切忌直接丟價目表。",
-      "step3_close": "針對他剛說的痛點，傳送 1 個同地區成功案例對比圖，並提供「限時免費一對一評估名額」完成收單。",
-      "score": 98,
-      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1RZ24xREUtNDktUVNxSk1lTXlKeF9UM0Jza2syRE5EcFJLZHEzOVJtZUNIdlp6c2dmZUZhWTR2YU5yY1JPd09kRTA0cnhvUUFtUjZIbFR3?oc=5"
-    }
-  ]
+  "leads": []
 }
