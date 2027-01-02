@@ -1,30 +1,5 @@
 {
-  "updated_at": "2027/01/02 01:53:26 UTC",
+  "updated_at": "2027/01/02 02:44:47 UTC",
   "total_channels": 1000000,
-  "leads": [
-    {
-      "id": "CH-812652-7899",
-      "region": "紐約",
-      "industry": "電動車充電樁",
-      "source": "百萬通道 #812,652｜instagram.com",
-      "pain_title": "【紐約・電動車充電樁】⚡ Charge Smarter, Drive Greener! | 智能充电，绿色出行！ 🚗🔋 Make EV charging easy with Solarvolt! 让 Solarvolt 为您提供便捷的电动车充电方案！ ✅ Fast & Reliable Charging | 快速可靠充电 ✅ Safe & Convenient | 安全便捷 ✅ Professional Installation | 专业安装",
-      "step1_icebreaker": "看到你在問「⚡ Charge Smarter...」，這塊最容易多花冤枉錢，我有整理一份《電動車充電樁避坑檢核表》，需要私訊傳你參考嗎？",
-      "step2_guide": "客戶回覆後，先詢問他目前的預算區間與最在意的 1 個痛點，切忌直接丟價目表。",
-      "step3_close": "針對他剛說的痛點，傳送 1 個同地區成功案例對比圖，並提供「限時免費一對一評估名額」完成收單。",
-      "score": 91,
-      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9pWUF0WTFTRWtKanFMTzFLbUlIaERHTUhrTDhWMEpNZ0hUZ0dTdVIzS19vcDlFNnJ4TXZQbE9seWJhMmh4VHNldnJPdWZWbWRiWnc?oc=5"
-    },
-    {
-      "id": "CH-812652-3696",
-      "region": "紐約",
-      "industry": "電動車充電樁",
-      "source": "百萬通道 #812,652｜instagram.com",
-      "pain_title": "【紐約・電動車充電樁】Reel by Summer|EV Charger|China (@summer_evchargerchina) · December 30, 2026",
-      "step1_icebreaker": "看到你在問「Reel by Summer|E...」，這塊最容易多花冤枉錢，我有整理一份《電動車充電樁避坑檢核表》，需要私訊傳你參考嗎？",
-      "step2_guide": "客戶回覆後，先詢問他目前的預算區間與最在意的 1 個痛點，切忌直接丟價目表。",
-      "step3_close": "針對他剛說的痛點，傳送 1 個同地區成功案例對比圖，並提供「限時免費一對一評估名額」完成收單。",
-      "score": 91,
-      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9NSkpNNlFzYndiZ3lzNXk0eVFfUVNwRWJKajA4MFhoSFJsUV9EZnRhSVpUZ2RiejNoekV3NXZFbTktU051N2pxNklmQURQSUltRlF0N3hB?oc=5"
-    }
-  ]
+  "leads": []
 }
